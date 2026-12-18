@@ -1,0 +1,28 @@
+PASS name and exact v0.2 parent recovered by reversing this revision alone
+PASS backup identity, 28 MiB raw Android image, identical header/ramdisk (Magisk 13.3)/trailer, 12 DT properties, bounded edits
+PASS exact kernel clock lookup and simulated read-back, 689 old/new CPU PMS comparisons
+PASS both PLL tables, 43 CPU frequencies, transition parameters and original rounding routine
+PASS class alias, CPU/GPU/MIF registration and original failure returns (mocked kernel helpers)
+PASS ZEN system rev 009, descriptor floors and ceilings match four S2MPS15 rail constraints
+PASS stock initialization using the original CPU table scanner, hard caps on all rows, all allowed ceilings, invalid inputs
+PASS GPU 852 MHz PLL lookup, mathematical rate and register readback, eight HPM divisors, no 800 MHz row
+PASS original ASV lookup loop, calibrated 852 MHz row, omitted invalid bins and CAL v12 restriction. Default max 852
+Test fixture 0 17 rows, endpoints 2000000 1168750 400000 668750
+Read/write cases including resets 731 rail exclusions 51
+Test fixture 1 20 rows, endpoints 2496000 1100000 600000 687500
+Read/write cases including resets 860 rail exclusions 0
+Test fixture 2 8 rows, endpoints 852 925000 266 693750
+Read/write cases including resets 344 rail exclusions 5
+Test fixture 3 12 rows, endpoints 1552000 837500 100000 600000
+Read/write cases including resets 516 rail exclusions 40
+PASS 57 rows, signed -150 to +100 mV in 6.25 mV steps within DT bounds, all MIF target loads, cold/switching cases
+PASS all cap combinations, 600 MHz readback, concurrent stricter system limits, normal/deferred transition ordering and failure exits
+PASS interactive/default/booster 772-to-852 promotion at 100%, 852 request, paired EMA voltage and regulator boundary
+PASS GPU clock calls, HPM rate selection and CPU/GPU PLL register programming with mocked registers and simulated lock
+All added instructions exercised from 10496 to 11272 exclusive
+All added instructions exercised from 41056 to 41736 exclusive
+PASS five CPU throttle rows and paired hardware trigger values, enable flags, hysteresis, upper triggers, IPA code and TDP
+PASS decoded GPU state selection from -40 through 160 C, missing-sensor bypass, 95/98/100/105/110 C and original GPU cap attributes
+PASS kernel trip callbacks and trends for both sides of each 95-99 C boundary with synthetic device structures
+PASS decoded thermal hotplug hysteresis, out at 98 C and back below 93 C with mocked hotplug function
+PASS host tests only. No real kernel boot, driver probe, PLL lock, regulator or Android app execution.

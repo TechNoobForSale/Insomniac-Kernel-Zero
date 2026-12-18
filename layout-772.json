@@ -1,0 +1,622 @@
+{
+  "filename": "Insomniac-Kernel-Zero-G928F-GPU772.img",
+  "default_max": 772,
+  "original": "918dbd1f33737688f5b4da209f39be7d1bb50901881fd289a03f5d609ac78574",
+  "image": "958e9060584b583f468a1db85a363489af9b4ed73df502e8a54570e5833ed26c",
+  "kernel": "39522f98cd6716174ee1d30a898b82515e8f8298ef7a9c6b539c8a785fc756df",
+  "ramdisk": "98e172247f48df78c72a5eacdb28059ad53f03636c83354933323ced9be196e0",
+  "dt": "177295b0bb41fa1795b40cac1469d817f1713b558aaaaa7ac22db19ecb25837b",
+  "sections": [
+    {
+      "offset": 15095152,
+      "bytes": 148,
+      "description": "Stock ceilings and sysfs strings",
+      "original": "3b18c58c739716e76429634a61375c45b3b5cd470c22ab6d3e14cee23dd992e1",
+      "new": "e313c4bfb563177f84051a578d29fb311d565eefdedff693153d5b57475fe550"
+    },
+    {
+      "offset": 10496,
+      "bytes": 904,
+      "description": "AArch64 DVFS and device callbacks",
+      "original": "cc401ce5099578287fd15c062a92893754851bdb7ca3c1fe742bbff85e2281c2",
+      "new": "ab1e2f7b7ac35bfadc42aebdee806b8547d5916a6f8e85aabd6fc04626a17f5a"
+    },
+    {
+      "offset": 41056,
+      "bytes": 704,
+      "description": "AArch64 sysfs show/store code",
+      "original": "2dd23156fbb26642d6f2194611e536f77213eb212f6a23654f9d5319a82ac556",
+      "new": "e910cea4532e0406f9ea263a198a177add1d218bf16bb469f3f8200feb7d3414"
+    },
+    {
+      "offset": 15093952,
+      "bytes": 480,
+      "description": "Extended APOLLO PLL rates",
+      "original": "4b48f21a4b7a02bfbec19ef880a967a02334a3cdcef8ae83de2ef327ba8bc5dd",
+      "new": "9de7b396690c23a1b01f49f33e42f0fa6b4d70d6ec769145f5ea4e9ab87024a4"
+    },
+    {
+      "offset": 20999920,
+      "bytes": 8,
+      "description": "APOLLO PLL descriptor rate_table",
+      "original": "457af8865e40c811e3319c519935bbfd60ace7fb664e375462528e6b66ede2a6",
+      "new": "b0760e9a10698f05e45a27aab013d747c87f79cf8b2e06a9dd3b250837c03d28"
+    },
+    {
+      "offset": 20165704,
+      "bytes": 432,
+      "description": "Boot limits and volatile shadow state in vacated PLL storage",
+      "original": "9d4de75c96ea289f09a7fe8f7d58739959d0f8056d769d2484430f0306c1a397",
+      "new": "16755790b2ced4153c14b16532c9a828944c9e6cafa17a9f87bd40ee2b6ac3ab"
+    },
+    {
+      "offset": 9771500,
+      "bytes": 4,
+      "description": "APOLLO transition PMS 2000",
+      "original": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "new": "7b995d3c57a2315afa4355783bde50dad4d9933f4154afb747f536acb2723835"
+    },
+    {
+      "offset": 9771516,
+      "bytes": 4,
+      "description": "APOLLO transition PMS 1900",
+      "original": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "new": "34597fdecc3576f857dedfd64dcbd26b52f6fd0990d15df6b1806e2a12121539"
+    },
+    {
+      "offset": 17256492,
+      "bytes": 4,
+      "description": "ATLAS default max_support_idx = L0",
+      "original": "2d22074e0b31adc0fd3b79937cb6e9e676f907854ef86554e923fbc17e238824",
+      "new": "30f1a9c23d88466735498b7a55d94216214a24c171686099f486d8fd0ced9b53"
+    },
+    {
+      "offset": 17257504,
+      "bytes": 4,
+      "description": "APOLLO default max_support_idx = L0",
+      "original": "256e5fb61b8495d59cd7eda7bfdc6a92150ea972b6aa1b5ff321c5b3a67045d8",
+      "new": "30f1a9c23d88466735498b7a55d94216214a24c171686099f486d8fd0ced9b53"
+    },
+    {
+      "offset": 17256904,
+      "bytes": 4,
+      "description": "Boot QoS stock frequency",
+      "original": "bdd13206e7be4dd50f7714885ad9a410e37c799630500b7ade9fcf61ff860065",
+      "new": "33c0f1e4d2ffe93c4122eda459e1057e9fbc9108361aad275f33327c0bd9bb97"
+    },
+    {
+      "offset": 17256912,
+      "bytes": 4,
+      "description": "Boot QoS stock frequency",
+      "original": "bdd13206e7be4dd50f7714885ad9a410e37c799630500b7ade9fcf61ff860065",
+      "new": "33c0f1e4d2ffe93c4122eda459e1057e9fbc9108361aad275f33327c0bd9bb97"
+    },
+    {
+      "offset": 17257936,
+      "bytes": 4,
+      "description": "Boot QoS stock frequency",
+      "original": "73839be103accf290f5ab8e5f97b66a3e94200f6dab23b966ed7649343a7206d",
+      "new": "d73175804308dc6f43a6e6cf942bafdd9807d73186b075ca1a769c04b7fe69c8"
+    },
+    {
+      "offset": 17257944,
+      "bytes": 4,
+      "description": "Boot QoS stock frequency",
+      "original": "73839be103accf290f5ab8e5f97b66a3e94200f6dab23b966ed7649343a7206d",
+      "new": "d73175804308dc6f43a6e6cf942bafdd9807d73186b075ca1a769c04b7fe69c8"
+    },
+    {
+      "offset": 18072800,
+      "bytes": 4,
+      "description": "Mali 852 MHz maximum / limit / top DVFS row",
+      "original": "e350bf3bb39002f9b50d58d63e4da671c150208b3046e1509eab4b5e7593c1b3",
+      "new": "3d1fee80af44d1655235161d44280399fe2d0ed3741d45110ec679e3906c0f65"
+    },
+    {
+      "offset": 18072816,
+      "bytes": 4,
+      "description": "Mali 852 MHz maximum / limit / top DVFS row",
+      "original": "e350bf3bb39002f9b50d58d63e4da671c150208b3046e1509eab4b5e7593c1b3",
+      "new": "3d1fee80af44d1655235161d44280399fe2d0ed3741d45110ec679e3906c0f65"
+    },
+    {
+      "offset": 18073856,
+      "bytes": 4,
+      "description": "Mali 852 MHz maximum / limit / top DVFS row",
+      "original": "e350bf3bb39002f9b50d58d63e4da671c150208b3046e1509eab4b5e7593c1b3",
+      "new": "3d1fee80af44d1655235161d44280399fe2d0ed3741d45110ec679e3906c0f65"
+    },
+    {
+      "offset": 18073860,
+      "bytes": 4,
+      "description": "852 requires a valid ASV result during GPU initialization",
+      "original": "67f5c03c7793e3eb357b84f7cc32358c5cae51e66b87e61f76988128aec8bd33",
+      "new": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "offset": 18073920,
+      "bytes": 4,
+      "description": "Permit promotion from 772 MHz at 100 percent load",
+      "original": "40e736c02a102a050e1555781b4171020a4279adaa7ed9ca3cc9633a0ade9c37",
+      "new": "412184ddef9dc026081346b3b2f525c3ade2f1d14c48a04950d197b6b456613e"
+    },
+    {
+      "offset": 9480256,
+      "bytes": 32,
+      "description": "HPM dividers for 852 through 266",
+      "original": "ad03a08f7f77cdbfacfc42ca3f3f71a91d2b991a44a1e9b47bb6dba6dcd30b37",
+      "new": "aec77a22d55c4049e503453c5e12171f9c3e69d9d1dc97ee4b256d988cde53c3"
+    },
+    {
+      "offset": 15096000,
+      "bytes": 216,
+      "description": "G3D PLL rates with 852 MHz",
+      "original": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "new": "c4ec6775e6e38e895cf7f2958f11851cf39234f28782afa7534bccbd3758e7c1"
+    },
+    {
+      "offset": 20999240,
+      "bytes": 8,
+      "description": "G3D PLL descriptor rate_table",
+      "original": "4eff7dd6d3f60aca33e5275e8e71401ba9742c5f3c54bb2c37ebfb00b113bfd4",
+      "new": "c27d97402a24cc83d6b201e6f0fabe66679eae1f4e520a2b73be767e33e0e362"
+    },
+    {
+      "offset": 3364868,
+      "bytes": 4,
+      "description": "Disabled governor also passes through cap",
+      "original": "959f0a146c7169bfe2556aab1849af331c89723e1ea819e31867afe31caabc39",
+      "new": "c69cd3d5986e2174671536e8236b044a03a0d438d802bbf67158153453536198"
+    },
+    {
+      "offset": 3366676,
+      "bytes": 4,
+      "description": "Give closed-loop firmware the selected clock index",
+      "original": "c14a157af4b12b7ad095d36ecc472308b8d291aef53894d0a1974883d69802d8",
+      "new": "bff845d55695bceb94fa036de3e2016944ecc8cc70f3e791fb1efc3686943e06"
+    },
+    {
+      "offset": 3369168,
+      "bytes": 4,
+      "description": "Give closed-loop firmware the selected clock index",
+      "original": "656cf6063e370851c2e58a467632ce826425cae80346e4bfe4575c0047eadf39",
+      "new": "bff845d55695bceb94fa036de3e2016944ecc8cc70f3e791fb1efc3686943e06"
+    },
+    {
+      "offset": 3366716,
+      "bytes": 12,
+      "description": "G3D paired transition error guard",
+      "original": "6acb1c613bd451d71440b819f762c5a07856fd8a7d4f88519118e52c598f1ebc",
+      "new": "08e70f97ac8bb24927eb4a142ac2618b124d455eda5d7b13c138f4c0dc99f3ca"
+    },
+    {
+      "offset": 3366752,
+      "bytes": 12,
+      "description": "G3D paired transition error guard",
+      "original": "df53c2489bba4583be0d96c863dd9147ff4365f597ed94fd6898f485a79a9826",
+      "new": "07df16740390f7f7ea1635edeb562480cdde452f6421c3a802bd5356a4627104"
+    },
+    {
+      "offset": 3369212,
+      "bytes": 12,
+      "description": "G3D paired transition error guard",
+      "original": "fe90ffc3c72a4098aea464d4faff19f4112f6c0c64a65daf633686b3ed37db79",
+      "new": "4fcf14068f00b7d666dbc3a30a178a657e62a453c9803cb676bdce5b0be928ff"
+    },
+    {
+      "offset": 3369248,
+      "bytes": 12,
+      "description": "G3D paired transition error guard",
+      "original": "39a13dbfd487fdc413326099fc32a8487caccb1232a919caa646ee91167cbd10",
+      "new": "5016d41e5a66e69c21bc8993d11f96c90253226684fdea7887bb12df31660a7c"
+    },
+    {
+      "offset": 15094464,
+      "bytes": 80,
+      "description": "cluster0_volt_table descriptor 0",
+      "original": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "new": "435070bea1559dbb738a8ba88f53c4ad7b7399cdf4ca18c394fc4d9b3062af52"
+    },
+    {
+      "offset": 15094544,
+      "bytes": 80,
+      "description": "cluster1_volt_table descriptor 1",
+      "original": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "new": "70db258fe49546c810d42278838ec6973087571a97862a0dd478e3afa24ac36c"
+    },
+    {
+      "offset": 15094624,
+      "bytes": 80,
+      "description": "volt_table descriptor 2",
+      "original": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "new": "18f29fae42eee12ef7ce4c6210eb4eae65024212fd99f887d4f8eabf6856b36a"
+    },
+    {
+      "offset": 15094704,
+      "bytes": 80,
+      "description": "volt_table descriptor 3",
+      "original": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "new": "4e82ec451a14fbe97f70c8f08036f520bdedc6be234d12c56ba04125498954ac"
+    },
+    {
+      "offset": 15094784,
+      "bytes": 80,
+      "description": "cluster0_oc_limit descriptor 4",
+      "original": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "new": "36b52d377c7b38bf3411d2df0a4d3fc02031dbee877d61ab3dca57301a7330c2"
+    },
+    {
+      "offset": 15094864,
+      "bytes": 80,
+      "description": "cluster1_oc_limit descriptor 5",
+      "original": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "new": "1c50f374df1374734ebc898aa01fb6545e8457f0df4dda64ec904cf11b260f44"
+    },
+    {
+      "offset": 15094944,
+      "bytes": 80,
+      "description": "max_clock descriptor 6",
+      "original": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "new": "d55b68df0ed4bc2b663ac5f46c840506756afb9922d1d5fd7b901cd29092f216"
+    },
+    {
+      "offset": 15095024,
+      "bytes": 96,
+      "description": "mp-cpufreq attribute list",
+      "original": "2ea9ab9198d1638007400cd2c3bef1cc745b864b76011a0e1bc52180ac6452d4",
+      "new": "2b2369e94fdd6102472ae1402b548248f7694c46a55e2057414b3510e8be7122"
+    },
+    {
+      "offset": 20108832,
+      "bytes": 8,
+      "description": "mp-cpufreq group pointer",
+      "original": "249cf1b39420150663ba0ae9597285effe492b0496eb5292fa3f9502dfc07255",
+      "new": "d519930b916b78c238496451f493d8f67d62a023a1a27008a8f3bd55b141e4ff"
+    },
+    {
+      "offset": 3372840,
+      "bytes": 4,
+      "description": "gpu_configure",
+      "original": "6823c1cf6337008abdb95adac9f30568fb19ef102885f61f46c26768a2295d7f",
+      "new": "e36f55e3107246bde6e192b209b82d5ef99ea3621bc99805c99c01364ae68c05"
+    },
+    {
+      "offset": 3365040,
+      "bytes": 4,
+      "description": "gpu_limit",
+      "original": "3585af17ccb1b48cf9e853e606df3921731613e31664e211fbe3a64058ac98ed",
+      "new": "a5ab5654fe844ea45357a61e47bc3ef2d940082d90dbae0fd30dfe0e3fe05f02"
+    },
+    {
+      "offset": 3366660,
+      "bytes": 4,
+      "description": "gpu_margin",
+      "original": "28b4ba734ae1c18d78bc49266ce4ee17be4f3f7f4d23a6728eba2cbe45b5a30f",
+      "new": "5238d9763505088f5c5e52f914201fe85af4d2890ac9d8aac77302a7734f86a1"
+    },
+    {
+      "offset": 3369152,
+      "bytes": 4,
+      "description": "gpu_margin",
+      "original": "28b4ba734ae1c18d78bc49266ce4ee17be4f3f7f4d23a6728eba2cbe45b5a30f",
+      "new": "c1d9a1d7e386f45887d669227cd336d9f80b69baa994e597fddf62144566216c"
+    },
+    {
+      "offset": 6545836,
+      "bytes": 4,
+      "description": "mif_bound",
+      "original": "6046b0de54e6e4f58e70915c7d106af8d5b1403e72531b189aa9208e481fe6d2",
+      "new": "740abb70bec59bba01147054ff3cbfc94320eb2b75b1251498c378d92f052c06"
+    },
+    {
+      "offset": 6546256,
+      "bytes": 4,
+      "description": "mif_bound",
+      "original": "ec7c3670c77ce3aeaa6ec32f25aa5e9356be4a7b768368a3992524cf8cc00181",
+      "new": "66c47d19122f5a3277a4f256547fe5a41edd4215d247a1fd30ce785a7b15c67c"
+    },
+    {
+      "offset": 6546572,
+      "bytes": 4,
+      "description": "mif_bound",
+      "original": "da28c716110b5674dbf234bb9d60226c45bed0e5cfb37f86a9d2d4282ea3435f",
+      "new": "a8a5ad78bd5381eb5a6cc112ec703a670b1113008b68032110cbab7057f7282b"
+    },
+    {
+      "offset": 6104944,
+      "bytes": 4,
+      "description": "policy_init",
+      "original": "6559fd5fad50a2f1dada7fafa24df4aef6745ea4286bc0df55859ccadeb7c6f4",
+      "new": "fbafa4f19a9627b24461ec5ab75cbdca0a425475d4b04fc7c8ef346aa92ff766"
+    },
+    {
+      "offset": 6106780,
+      "bytes": 4,
+      "description": "cap_target",
+      "original": "f4c26220860510ac7e100c1389d9dc045c93f1ff40bcbe4e1afd8fb0d3eebe00",
+      "new": "a202a1f85d9df4cdf928f8aa0116e8936ed7c57d96c0c4b3ea82f203443cfb29"
+    },
+    {
+      "offset": 6107080,
+      "bytes": 4,
+      "description": "cpu_uv",
+      "original": "95b389884ef16b48c142c0dec6f0be8213ba528c695047a10d11085427707e1f",
+      "new": "dee6c5231a3a9ebd2f3c569112d209af7596de18e5134b3639c54a13e9f752e8"
+    },
+    {
+      "offset": 3366028,
+      "bytes": 4,
+      "description": "gpu_uv",
+      "original": "d52f47a23c5b1662c1828945c6827719e9079af6fa50dbb96e7605b5eeef1afb",
+      "new": "0e154a8b22c0a9d6cab70297ff35470ac1eeb9b317c4ff108817fd79092a5bac"
+    },
+    {
+      "offset": 6545820,
+      "bytes": 4,
+      "description": "mif_uv_a",
+      "original": "9114d24ecddf3fad72d0fbf40b341cd5b1c4fd8a6230c8e2c10416c32c0fb4dd",
+      "new": "e86536438ba6bf62ae2d8f00738823aab0f6546f69f18724193c3e778ffd12e1"
+    },
+    {
+      "offset": 6546168,
+      "bytes": 4,
+      "description": "mif_uv_a",
+      "original": "9114d24ecddf3fad72d0fbf40b341cd5b1c4fd8a6230c8e2c10416c32c0fb4dd",
+      "new": "208b007d1fb3d62ba293c062c5397e1a5bd22cc18bb6f1353cda4699dc9a79fc"
+    },
+    {
+      "offset": 6546556,
+      "bytes": 4,
+      "description": "mif_uv_b",
+      "original": "e6719853bc2c75c8a7af8845142997eefaf869f71a64266dc843ef9fea2260cf",
+      "new": "6f08e9779734de16d74c0b04539bffc2d31af258e8240c541df2597e4be6d011"
+    },
+    {
+      "offset": 3392236,
+      "bytes": 4,
+      "description": "gpu_add",
+      "original": "52f10cf87cba42df9c72b7c70696c76af6b5de5bbf051de90e35de4c74331a13",
+      "new": "f2527325b322bfd295d778c32570cec07ee1bc56f20325c149d4e1b2eb579e4f"
+    },
+    {
+      "offset": 3392380,
+      "bytes": 4,
+      "description": "gpu_del",
+      "original": "65c3bd460446ec66d11770613f96a8f435d9de230d7edb7ba0693fb90d77dfce",
+      "new": "91876f56c2506e1a52ea3be155d90491928649ca2bdf7741456b881f49ff4f51"
+    },
+    {
+      "offset": 6553140,
+      "bytes": 4,
+      "description": "mif_add",
+      "original": "d275f99abfa7045381769345ccf1903e73aa31b778881be90d79ebe927170a89",
+      "new": "198e351a276c1a3115b2fb735fdd2b2fbfa226b1069c8a36d2286a0e1d4057c4"
+    },
+    {
+      "offset": 6551840,
+      "bytes": 4,
+      "description": "mif_del",
+      "original": "d9652178f3c1e5e40317dfe1e53177b0393a408b310174df15b4088fe33ed40e",
+      "new": "961a514e83432e6d58c837140f0c5694ed16e2dfa858031eb9abb0c3296c227a"
+    },
+    {
+      "offset": 17544958,
+      "bytes": 65,
+      "description": "UTS release",
+      "original": "bc1480b56dd3027f270882e791b6d47d22bd9e6fdc798459e507e6589a926b38",
+      "new": "b1a42fd0d42dbf541a762f6c3006f6c32d7794768690751f733878bce1f431ca"
+    },
+    {
+      "offset": 8925304,
+      "bytes": 150,
+      "description": "Linux boot banner",
+      "original": "2e11ac7b957427c9aff55a93fe6efaa6714abe30b80a7e065ad08e6f6d2e2aac",
+      "new": "472cffb823e86046b06b8ed4c44bc8e546d08fa95666e1bbda51b260ff0874c2"
+    },
+    {
+      "offset": 5984620,
+      "bytes": 4,
+      "description": "Mali thermal range immediate 5984620",
+      "original": "42056e2696c7e284c7c327eae045af928b4862bd2725dc2fea27188386dc5cea",
+      "new": "8d1a3259b437c6878a87c5b695e9961b3d7f465628234df71d979f82d2fcc761"
+    },
+    {
+      "offset": 5984628,
+      "bytes": 4,
+      "description": "Mali thermal range immediate 5984628",
+      "original": "fa14302f47fe361e052d8be9e873025abbc34ea47ad7e3a69729abfa410221dd",
+      "new": "435602766608f847c67f44000d09ea1594b6b69b4a4482750d7ece673d945b1e"
+    },
+    {
+      "offset": 5984636,
+      "bytes": 4,
+      "description": "Mali thermal range immediate 5984636",
+      "original": "0e47dcbe2a777d7608f22edee71cff393e1d613d026b05bfcdfd43bde862a616",
+      "new": "42056e2696c7e284c7c327eae045af928b4862bd2725dc2fea27188386dc5cea"
+    },
+    {
+      "offset": 5984644,
+      "bytes": 4,
+      "description": "Mali thermal range immediate 5984644",
+      "original": "fa14302f47fe361e052d8be9e873025abbc34ea47ad7e3a69729abfa410221dd",
+      "new": "a52152bcb1bb3fa055cede232ed495860c0226eb0e72b543703f7616af21c2f4"
+    },
+    {
+      "offset": 5984656,
+      "bytes": 4,
+      "description": "Mali thermal range immediate 5984656",
+      "original": "aa915921b7eafff478cb62a5eb08ced7fae63d7667eb78530c59371fc63eb0d5",
+      "new": "d787837b78ca136eeb8b0ed15311a516981e7e788c9a9e1577c507ba6fad2254"
+    }
+  ],
+  "labels": {
+    "zen": 10496,
+    "policy_init": 10496,
+    "$x.0": 10496,
+    "policy_out": 10544,
+    "cap_target": 10552,
+    "cpu_uv": 10576,
+    "adjusted": 10644,
+    "gpu_uv": 10600,
+    "uv_ret": 10692,
+    "mif_uv_a": 10624,
+    "mif_uv": 10636,
+    "mif_uv_b": 10632,
+    "mif_bound": 10696,
+    "mif_native": 10764,
+    "gpu_configure": 10768,
+    "gpu_bin_done": 10880,
+    "gpu_bin_volt": 10832,
+    "gpu_bin_fallback": 10876,
+    "gpu_limit": 10928,
+    "gpu_margin": 10952,
+    "gpu_ema": 10972,
+    "gpu_add": 10980,
+    "gpu_add_done": 11028,
+    "gpu_del": 11036,
+    "mif_add": 11080,
+    "mif_add_done": 11180,
+    "mif_add_ok": 11176,
+    "mif_del": 11188,
+    "mif_del_file": 11236,
+    "$d.1": 11272,
+    "part1_end": 11400,
+    "show_volt": 41056,
+    "$x.2": 41056,
+    "sv_ready": 41136,
+    "sv_next": 41140,
+    "sv_skip": 41200,
+    "show_cap": 41260,
+    "store_volt": 41280,
+    "parse": 41292,
+    "store_cap": 41288,
+    "bad_input": 41488,
+    "parse_first": 41324,
+    "parse_digit": 41336,
+    "parse_end": 41408,
+    "space": 41388,
+    "lookup": 41440,
+    "scan": 41460,
+    "found": 41496,
+    "gpu_row": 41528,
+    "row_ready": 41544,
+    "check_volt": 41568,
+    "store_mif": 41676,
+    "$d.3": 41736,
+    "part2_end": 41760
+  },
+  "external": {
+    "cpufreq_frequency_table_cpuinfo": 6098476,
+    "mif_get_limit_voltage": 6541568,
+    "gpu_dvfs_decide_max_clock": 3352176,
+    "cal_get_table_ver": 108476,
+    "gpu_dvfs_get_level": 3364584,
+    "exynos_set_ema": 108128,
+    "device_create_file": 3600148,
+    "device_remove_file": 3600312,
+    "sysfs_create_group": 1373516,
+    "sysfs_create_file": 1362788,
+    "sysfs_create_link": 1368636,
+    "sysfs_remove_link": 1368692,
+    "sysfs_remove_file": 1360824,
+    "devfreq_remove_device": 6530352,
+    "sprintf": 2687256,
+    "mutex_lock": 8897076,
+    "mutex_unlock": 8896520
+  },
+  "constants": {
+    "CAPS": 20165704,
+    "STOCK": 15095152,
+    "LIT_DROP": 20165712,
+    "GPU_DROP_MINUS4": 20165900,
+    "MIF_DROP": 20165936,
+    "MIF_LOCK": 20165992,
+    "LINKED": 20166000,
+    "GPU_ATTR": 15094624,
+    "MIF_ATTR": 15094704,
+    "GPU_MAX_ATTR": 15094944,
+    "GPU_CAP": 20166004,
+    "GPU_HW": 20166008,
+    "G3D": 18073856,
+    "MIF_V": 20178960,
+    "FMT": 15095268,
+    "ONE": 15095275,
+    "MIF_ALIAS": 15095279
+  },
+  "parent": "a07da068b8e0c6fd3f19eb1047f54765ee32d789c5fb6823e86fe01f13260b1c",
+  "parent_sections": 56,
+  "dt_edits": [
+    {
+      "file_offset": 25838892,
+      "path": "/tmu@10060000/trigger_level_table/trigger_level_0/temp",
+      "old": 75,
+      "new": 95
+    },
+    {
+      "file_offset": 25839364,
+      "path": "/tmu@10060000/throttle_table/throttle_tab_0/temp",
+      "old": 75,
+      "new": 95
+    },
+    {
+      "file_offset": 25838948,
+      "path": "/tmu@10060000/trigger_level_table/trigger_level_1/temp",
+      "old": 80,
+      "new": 96
+    },
+    {
+      "file_offset": 25839436,
+      "path": "/tmu@10060000/throttle_table/throttle_tab_1/temp",
+      "old": 80,
+      "new": 96
+    },
+    {
+      "file_offset": 25839004,
+      "path": "/tmu@10060000/trigger_level_table/trigger_level_2/temp",
+      "old": 85,
+      "new": 97
+    },
+    {
+      "file_offset": 25839508,
+      "path": "/tmu@10060000/throttle_table/throttle_tab_2/temp",
+      "old": 85,
+      "new": 97
+    },
+    {
+      "file_offset": 25839060,
+      "path": "/tmu@10060000/trigger_level_table/trigger_level_3/temp",
+      "old": 90,
+      "new": 98
+    },
+    {
+      "file_offset": 25839580,
+      "path": "/tmu@10060000/throttle_table/throttle_tab_3/temp",
+      "old": 90,
+      "new": 98
+    },
+    {
+      "file_offset": 25839116,
+      "path": "/tmu@10060000/trigger_level_table/trigger_level_4/temp",
+      "old": 95,
+      "new": 99
+    },
+    {
+      "file_offset": 25839652,
+      "path": "/tmu@10060000/throttle_table/throttle_tab_4/temp",
+      "old": 95,
+      "new": 99
+    },
+    {
+      "file_offset": 25838816,
+      "path": "/tmu@10060000/hotplug_out_threshold",
+      "old": 90,
+      "new": 98
+    },
+    {
+      "file_offset": 25838832,
+      "path": "/tmu@10060000/hotplug_in_threshold",
+      "old": 85,
+      "new": 93
+    }
+  ]
+}
