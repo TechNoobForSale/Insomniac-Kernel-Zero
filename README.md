@@ -26,6 +26,8 @@ These are experimental modifications to a 2017 kernel binary, not a conventional
 
 The images are raw 28 MiB Android Boot partition images for TWRP **Install Image**, not flashable ZIPs. The original Boot backup contained Magisk 13.3 and the images retain its ramdisk. Preserving those bytes does not guarantee Magisk compatibility on another ROM or device. A copy of the exact source image was not derived from a clean Samsung firmware package.
 
+**Installation prerequisite:** SmokkieROM V4 must already be installed and booting on the SM-G928F, with a verified TWRP Boot backup available. Other ROMs may work but are untested and may fail to boot.
+
 See [INSTALL.md](INSTALL.md) for image selection, checksums, installation, backup and recovery. Confirm the image checksum before and after transfer. Start with the 772 MHz default. Never flash on an S8 or a different device simply because its model property matches the ported ROM.
 
 ## Observed testing
