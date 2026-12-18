@@ -6,6 +6,10 @@ Insomniac Kernel Zero modifies SmokkieKERNEL v2 for the Galaxy S6 edge+ SM-G928F
 
 The original kernel advertised an 800 MHz GPU operating point that lacked a matching PLL rate and ASV voltage row. The inspection identified a valid 852 MHz ASV entry; Insomniac replaces the unsupported 800 MHz entry with a coordinated 852 MHz operating point and matching clock programming. The project also adds runtime-selectable CPU frequency limits, per-frequency voltage controls for both CPU clusters, GPU and MIF, GPU limit readback, and revised thermal trip policy. These changes are binary patches to the exact original Boot backup, not edits to a recovered C source tree.
 
+## Source recovery effort
+
+Nightshot has made a best-effort attempt to locate the original source, including the original author's incomplete GitHub repository and Samsung-derived Exynos 7420 Nougat sources. The development lineage is Samsung's kernel, modified by Smokkiekinz and collaborators, then further modified by Nightshot through the published binary patches. The extent of the original modifications cannot be quantified from the incomplete tree. These references are provided transparently, not as a claim that the complete corresponding source has been recovered.
+
 ## Upstream references
 
 | Source | Pinned revision | Relevance |
