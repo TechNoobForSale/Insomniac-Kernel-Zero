@@ -22,7 +22,7 @@ These are experimental modifications to a 2017 kernel binary, not a conventional
 
 ## Boot images and installation
 
-**Public release status:** the images have been generated and verified, but are not hosted as public GitHub downloads pending recovery of the corresponding kernel source and review of the boot image's bundled material. The published patching tools can reproduce them from the exact input backup.
+**GPU772 download:** available in the [v1.0.0 release](https://github.com/TechNoobForSale/Insomniac-Kernel-Zero/releases/tag/galaxys6edge%2B). The GPU852 image is not published. The complete corresponding SmokkieKERNEL source remains unavailable; see [PROVENANCE.md](PROVENANCE.md).
 
 The images are raw 28 MiB Android Boot partition images for TWRP **Install Image**, not flashable ZIPs. The original Boot backup contained Magisk 13.3 and the images retain its ramdisk. Preserving those bytes does not guarantee Magisk compatibility on another ROM or device. A copy of the exact source image was not derived from a clean Samsung firmware package.
 
