@@ -17,4 +17,4 @@ The tests verify image identity and patch boundaries, header and ramdisk preserv
 
 The original maintainer's device booted and the observed measurements are documented in the [README](README.md#observed-testing). No additional physical device was put through testing during this reproduction. CPU/MIF voltage electrical response, actual cooling at the revised trips, and long-duration stability remain unverified. Do not deliberately heat a phone to extreme temperatures to test protection.
 
-See [BUILDING.md](BUILDING.md) to reproduce locally with the exact input. The output files are not currently public downloads; see [PROVENANCE.md](PROVENANCE.md).
+See [BUILDING.md](BUILDING.md) to reproduce locally with the exact input. The GPU772 image is available in the [v1.0.0 release](https://github.com/TechNoobForSale/Insomniac-Kernel-Zero/releases/tag/galaxys6edge%2B); GPU852 is not published. See [PROVENANCE.md](PROVENANCE.md).
