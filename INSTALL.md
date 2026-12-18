@@ -1,6 +1,6 @@
 # Installation and recovery
 
-These images target the original SM-G928F, ZEN LTE EUR revision 009 device using SmokkieROM V4 and Android 7.0. Other builds are unverified. The boot image contains the originating SmokkieROM ramdisk and Magisk 13.3. Never flash it to a real Galaxy S8, another phone or an unknown partition.
+These images target the original SM-G928F, ZEN LTE EUR revision 009 device using SmokkieROM V4 and Android 7.0. **Prerequisite: install SmokkieROM V4 on the SM-G928F and confirm it boots before flashing Zero.** Other ROMs may boot, but compatibility is untested and flashing this image alone may cause a bootloop. A verified TWRP Boot backup is mandatory. The boot image contains the originating SmokkieROM ramdisk and Magisk 13.3. Never flash it to a real Galaxy S8, another phone or an unknown partition.
 
 The initial images each occupy 29,360,128 bytes. On the originating device TWRP 3.1.1-0 identified Boot as /dev/block/sda5, size 28 MiB. Verify the partition selection on your own device. Do not rely on that path on other devices.
 
