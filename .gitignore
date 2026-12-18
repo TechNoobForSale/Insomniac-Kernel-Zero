@@ -1,0 +1,8 @@
+# Private Boot backups and generated boot images
+*.img
+*.img.tar
+*.emmc.win
+*.emmc.win.md5
+layout.json
+__pycache__/
+*.pyc

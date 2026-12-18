@@ -1,12 +1,14 @@
 # Insomniac Kernel Zero
 
-An experimental kernel modification for the Samsung Galaxy S6 edge+ **SM-G928F** (ZEN LTE EUR, Exynos 7420), intended for Samsung Android 7.0 Nougat and SmokkieROM V4. It was created for Nightshot's device from his TWRP Boot backup. Other revisions, firmware builds and Nougat ROMs have not been tested. The ROM can identify the phone as SM-G955F because of its S8 software port. This does not make the image compatible with an S8.
+An experimental kernel modification for the Samsung Galaxy S6 edge+ **SM-G928F** (ZEN LTE EUR, Exynos 7420), intended for Samsung Experience on Android 7.0 Nougat, as tested with SmokkieROM V4. It was created for Nightshot's device from his TWRP Boot backup. Other revisions, firmware builds and Nougat ROMs have not been tested. The ROM can identify the phone as SM-G955F because of its S8 software port. This does not make the image compatible with an S8.
 
 ## Status and source availability
 
 The exact source tree used to build SmokkieKERNEL v2 is currently unavailable. This repository contains the assembly, binary patch scripts, tests and manifests for the changes made by Insomniac Kernel Zero. **It does not contain the complete corresponding kernel source.** The patcher requires the precise original Smokkie Boot image identified in [BUILDING.md](BUILDING.md). The closest Samsung-derived reference source has not been proven to match the original binary. We welcome verifiable information about the exact source.
 
 Credits alone do not necessarily satisfy licensing requirements. The Linux kernel is GPL-2.0-only with its documented syscall exception. GPL obligations and rights for each component, including the Magisk-modified ramdisk and bundled proprietary material, must be assessed separately. Providing patch scripts does not automatically provide the complete corresponding source. XDA publication has its own source requirements. No claim is made that this repository currently meets them.
+
+See [PROVENANCE.md](PROVENANCE.md) for pinned upstream source references and the remaining public binary release requirements. Both variants have been reproduced from the original backup and passed the published host tests; see [VALIDATION.md](VALIDATION.md).
 
 ## Features
 
@@ -19,6 +21,8 @@ Credits alone do not necessarily satisfy licensing requirements. The Linux kerne
 These are experimental modifications to a 2017 kernel binary, not a conventional kernel source build. High overclocks and voltage changes can cause instability, data loss or hardware damage. Higher thermal trips reduce the time available for cooling. Keep tuning and overclock profiles from applying on boot, maintain a verified Boot backup and separate data backup, and stop use if the phone becomes uncomfortably hot or behaves unexpectedly. Temperature readings may change rapidly between samples.
 
 ## Boot images and installation
+
+**Public release status:** the images have been generated and verified, but are not hosted as public GitHub downloads pending recovery of the corresponding kernel source and review of the boot image's bundled material. The published patching tools can reproduce them from the exact input backup.
 
 The images are raw 28 MiB Android Boot partition images for TWRP **Install Image**, not flashable ZIPs. The original Boot backup contained Magisk 13.3 and the images retain its ramdisk. Preserving those bytes does not guarantee Magisk compatibility on another ROM or device. A copy of the exact source image was not derived from a clean Samsung firmware package.
 
