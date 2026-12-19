@@ -45,4 +45,4 @@ The 95–99°C CPU trip temperatures were read back on the phone. A run capped a
 - **topjohnwu and Magisk contributors** for Magisk. The original image contained Magisk 12.
 - **Nightshot (TechNoobForSale)** for initiating, directing and testing Insomniac Kernel Zero.
 
-This is an independent project. Attribution does not imply endorsement or that any credited developer reviewed this modification.
+This is an independent project developed with the assistance of ChatGPT (OpenAI). 
