@@ -6,6 +6,7 @@ Patches for the kernel and device tree of version 1 (GPU772). Every script compa
 |---|---|
 | `lab/patch_lkmauth.py` | One instruction: root can load kernel modules that Samsung didn't sign |
 | `kernel/mif/` | The RAM: 1812 MHz step, both 1464 MHz limits, start script, zip packer |
+| `kernel/mif/ssrm.rc` | The part of the start script that takes the GPU and CPU limits away from Samsung's heat service |
 | `kernel/gpu/` | The GPU: 872, 904 and 940 MHz, voltages, `/sys/kernel/gpu` |
 | `kernel/heat/` | Gradual throttling |
 | `kernel/test_zip.py`, `kernel/*/emu_*.py` | Checks that run the kernel's own code in an emulator, and the installer on boot images in files |

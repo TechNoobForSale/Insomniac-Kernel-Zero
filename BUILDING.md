@@ -25,7 +25,7 @@ python3 zero2/kernel/gpu/bake_gpu.py --name "3.10.61-Insomniac Kernel Zero 2" Im
 python3 zero2/kernel/heat/bake_heat.py Image.gpu Image.full kallsyms.txt $LLVM
 python3 zero2/kernel/gpu/bake_gpu.py --dt dt dt.gpu
 python3 zero2/kernel/heat/bake_heat.py --dt dt.gpu dt.full
-zero2/kernel/mif/pack.sh --dt dt.full --autostart 1812 $ZIP Image.full \
+zero2/kernel/mif/pack.sh --dt dt.full --autostart 1812 --no-ssrm $ZIP Image.full \
   "Insomniac Kernel Zero 2 for SM-G928F by TechNoob (based on SmokkieKERNEL v2)" Insomniac-Kernel-Zero-2-G928F.zip
 ```
 
@@ -38,9 +38,9 @@ zero2/kernel/mif/pack.sh --dt dt.full --autostart 1812 $ZIP Image.full \
 | `Image.gpu` | `086be515df7396f09309371ba31c95d0fe8bc022eaa13ae5b321e26e614bbc44` |
 | `Image.full` | `0d8e244f529ef2b8b44c8dc6277b0b565ed2a2a99b19bcedd2712ab3aa337f86` |
 | `dt.full` | `8fc0bcf6c1204d678e814a725e2a27b07c309bdb8fcfc129b976556a0ebcba5a` |
-| `Insomniac-Kernel-Zero-2-G928F.zip` | `678f53cf3ce48e5d026181bf8f550f9cd723fbf446f2985bfa709103bd09add6` |
+| `Insomniac-Kernel-Zero-2-G928F.zip` | `643c4e8069e7f150935bfb44421493cc15f2729c8a457c10065f89e841466909` |
 
-`--fast` takes other RAM speeds from 1744 to 1904 MHz in steps of 4, and `--mhz` with `--add` other GPU steps. Give every build its own name, or hKtweaks shows voltages that it saved for another list of speeds.
+`--fast` takes other RAM speeds from 1744 to 1904 MHz in steps of 4, and `--mhz` with `--add` other GPU steps. Without `--no-ssrm`, [Samsung's heat service](THERMALS.md#samsungs-heat-service-ssrm) keeps its limits. Give every build its own name, or hKtweaks shows voltages that it saved for another list of speeds.
 
 The checks need `pip install unicorn pyelftools`, and `qemu-arm-static` for the installer:
 

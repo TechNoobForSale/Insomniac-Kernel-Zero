@@ -9,7 +9,7 @@ For the **SM-G928F** only, on a **Samsung-based Android 7 ROM** that already boo
 3. Compare the checksum of the zip with `SHA256SUMS` from the release. On Windows PowerShell: `Get-FileHash .\Insomniac-Kernel-Zero-2-G928F.zip -Algorithm SHA256`.
 4. In TWRP choose **Install**, select the zip and flash it. Don't wipe anything. Reboot.
 
-The zip replaces the kernel and its device tree and leaves the ROM's ramdisk and Magisk alone, except for a small start script for the RAM. ROMs without SmokkieROM's deep sleep fix get that too, and unrooted ROMs lose dm-verity, because they wouldn't boot otherwise. It doesn't root the phone.
+The zip replaces the kernel and its device tree and leaves the ROM's ramdisk and Magisk alone, except for a small start script for the RAM and [Samsung's heat service](THERMALS.md#samsungs-heat-service-ssrm). ROMs without SmokkieROM's deep sleep fix get that too, and unrooted ROMs lose dm-verity, because they wouldn't boot otherwise. It doesn't root the phone.
 
 ### Check it
 
@@ -40,7 +40,7 @@ RAM that is too fast can damage data without a crash, so test first and put impo
 
 ### Go back
 
-Restore Boot in TWRP. That also removes the start script. Flashing version 1's zip over version 2 works too: the start script stays in the ramdisk then, but does nothing, because that kernel has no 1812 MHz.
+Restore Boot in TWRP. That also removes the start script. Flashing version 1's zip over version 2 works too: the start script stays in the ramdisk then. It can't speed up the RAM, because that kernel has no 1812 MHz, but it still switches off the limits of Samsung's heat service.
 
 ## Version 1 (image)
 

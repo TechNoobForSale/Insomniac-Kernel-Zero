@@ -2,18 +2,19 @@
 
 ## Version 2.0.0
 
-`Insomniac-Kernel-Zero-2-G928F.zip`, SHA-256 `678f53cf3ce48e5d026181bf8f550f9cd723fbf446f2985bfa709103bd09add6`, 26 December 2026.
+`Insomniac-Kernel-Zero-2-G928F.zip`, SHA-256 `643c4e8069e7f150935bfb44421493cc15f2729c8a457c10065f89e841466909`, 26 December 2026.
 
-**On the phone** (one SM-G928F with SmokkieROM V4). The tests ran on beta 5, which differs from the release only in the kernel's name (16 bytes in two places). The release zip itself has not been flashed yet.
+**On the phone** (one SM-G928F with SmokkieROM V4). The tests ran on beta 5, whose kernel differs from the release only in its name (16 bytes in two places). The release's start script also takes the limits away from Samsung's heat service, which beta 5 didn't. The release zip itself has not been flashed yet.
 
 | | Result |
 |---|---|
 | Boot, start script | Works. RAM at 1552 MHz first, 1812 MHz after 30 seconds |
 | Speeds and voltages read back | As planned: 1812 MHz at 900 mV, and all eleven GPU voltages |
-| 3DMark Slingshot, GPU 852 MHz, RAM 1812 MHz | **Passed several times** |
+| 3DMark Slingshot, GPU 852 MHz, RAM 1812 MHz | **Passed several times**, but Samsung's heat service held the GPU at 544 MHz for part of at least some runs |
 | 3DMark Slingshot, GPU 872, 904 or 940 MHz | **Failed at every voltage tried**, see [all runs](zero2/docs/gpu-and-heat.md#results-on-the-phone) |
 | RAM at 1808 MHz (lab, 900 mV, tuned delays) | 328 GB without wrong data |
 | RAM at 1792 MHz, version before this one | Passed 3DMark Slingshot Extreme, no crash in daily use |
+| Limits of Samsung's heat service off | GPU: done by hand, the limit went away. The start script and the CPU limit: not tried yet |
 | Heat guard | Seen reacting in a 5 second load. A long load has not been measured |
 | DevInfo Overlay | Shows the GPU's load and speed |
 

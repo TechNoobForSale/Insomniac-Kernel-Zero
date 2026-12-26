@@ -113,6 +113,13 @@ if [ "$zero" = 2 ]; then
         1812000|1552000) ;;
         *) warn "unexpected RAM limit $m" ;;
     esac
+    for f in "$G/dvfs_max_lock" /sys/power/cpufreq_max_limit; do
+        case "$(ls -l "$f")" in
+            -rw-r--r--*root*root*) ;;
+            *) warn "Samsung's heat service can still limit $f. Normal for the first 30 seconds." ;;
+        esac
+    done
+    read_node /sys/power/cpufreq_max_limit
     for name in gpu_busy gpu_clock; do read_node "/sys/kernel/gpu/$name"; done
 fi
 [ -r "$N/volt_table" ] && [ "$(cat "$N/volt_table")" = "$(cat "$M/volt_table")" ] || warn "MIF alias differs"

@@ -1,0 +1,10 @@
+
+    # SSRM, Samsung's heat service in the ROM, goes by the temperature of the board and holds the GPU at 544 MHz and the big
+    # cores at 1500 MHz while the chip is still cool. Both files belong to root now, so it can't write to them any more, and
+    # a limit that it has already set goes away. Root apps still can. Charging limits and all of the kernel's own heat limits stay.
+    chown root root /sys/devices/14ac0000.mali/dvfs_max_lock
+    chmod 0644 /sys/devices/14ac0000.mali/dvfs_max_lock
+    write /sys/devices/14ac0000.mali/dvfs_max_lock 0
+    chown root root /sys/power/cpufreq_max_limit
+    chmod 0644 /sys/power/cpufreq_max_limit
+    write /sys/power/cpufreq_max_limit -1

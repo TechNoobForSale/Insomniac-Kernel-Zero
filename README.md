@@ -17,17 +17,19 @@ A modified kernel for the Samsung Galaxy S6 edge+ **SM-G928F** (ZEN LTE EUR, Exy
 | Big cores | 2100 MHz | 2100 MHz, up to 2496 MHz after an explicit unlock |
 | Small cores | 1500 MHz | 1500 MHz, up to 2000 MHz after an explicit unlock |
 | CPU heat limit | See [THERMALS.md](THERMALS.md) | 98 °C, one speed step at a time |
+| Limits of Samsung's heat service (SSRM) | GPU down to 544 MHz and big cores to 1500 MHz on a warm phone | **Off**, the kernel's own heat limits stay |
 | Voltages | Fixed | CPU, GPU and RAM controller adjustable per speed |
 
 - **No boot depends on an overclock.** The RAM starts at 1552 MHz and goes to 1812 MHz 30 seconds after Android has booted. The GPU is limited to 772 MHz until you allow more in an app such as hKtweaks.
 - **The speeds are real.** The RAM clock was checked with the PLL registers, a delay line in the chip and copy speed. In the lab, 1808 MHz copied 12 % more per second than 1552 MHz (11.3 against 10.1 GB/s). 940 MHz on the GPU was checked with arithmetic that runs only inside the GPU.
+- **Samsung's heat service no longer slows the phone down.** SSRM is part of the ROM and goes by the temperature of the board. On my phone it held the GPU at 544 MHz with the chip at only 62 °C. The price: nothing watches the outside of the phone any more, so it gets hotter in long games, see [THERMALS.md](THERMALS.md#samsungs-heat-service-ssrm).
 - The RAM drops to 1552 MHz only at the RAM's own heat level 6. Samsung already cuts it to 1464 MHz at level 4. The faster refresh for warm RAM stays as Samsung made it.
 - `/sys/kernel/gpu/gpu_busy` and `gpu_clock` exist now, so DevInfo Overlay shows the GPU's load and speed. Scene reads the same files.
 - Voltages can be set from 150 mV below to 100 mV above the default, in steps of 6.25 mV, within the limits of each supply. By default nothing is undervolted.
 
 ## How stable is it?
 
-On my phone, 852 MHz on the GPU (at 887.5 mV) together with 1812 MHz RAM passed 3DMark Slingshot several times. The step before it, 1792 MHz, had passed Slingshot Extreme and daily use. 1812 MHz is new, so it hasn't had weeks of use yet.
+On my phone, 852 MHz on the GPU (at 887.5 mV) together with 1812 MHz RAM passed 3DMark Slingshot several times. Samsung's heat service held the GPU at 544 MHz for part of at least some of those runs, which I only noticed afterwards. The step before it, 1792 MHz, had passed Slingshot Extreme and daily use. 1812 MHz is new, so it hasn't had weeks of use yet.
 
 **And my chip is a bad one.** Samsung grades every chip at the factory from 0 (worst) to 15 (best):
 

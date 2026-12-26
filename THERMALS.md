@@ -26,6 +26,24 @@ The GPU's own fixed stages stay behind it: 350 MHz at 98 °C and 266 MHz from 10
 
 **Seen on the phone:** in a CPU load of about 5 seconds it went from 35 to 93 °C in 4 seconds, one step down from 2100 to 2000 MHz at 93 °C, and back up a second later. It stepped down before the limit because the temperature was climbing fast. **Not measured:** where it settles in a long load. In an emulator with a simple heat model, a warm phone kept 1783 MHz on the big cores with it, against 1724 MHz with version 1's stages, and a game kept 761 MHz on the GPU against 604 MHz. Those numbers compare the two methods and don't predict a real phone.
 
+### Samsung's heat service (SSRM)
+
+Samsung's ROMs have a heat service of their own, SSRM. It goes by the temperature of the board near the chip, not of the chip itself. On my phone it held the GPU at 544 MHz and the big cores at 1500 MHz while the chip was at 62 °C and the battery at about 30 °C.
+
+**Version 2 takes both limits away from it**, 30 seconds after Android has booted. The limits above stay, and so does everything that SSRM does with charging and the screen. Know what that means:
+
+- **Nothing looks at the outside of the phone any more.** In long games the phone and its battery get hotter than with Samsung's limits. How hot has not been measured. If it gets uncomfortable to hold, stop.
+- Samsung's power saving mode can probably no longer slow down the CPU, because it very likely uses the same file.
+- Root apps can still set limits.
+
+This gives SSRM its limits back until the next restart:
+
+```sh
+adb shell "su -c 'cd /sys; chown radio:system devices/14ac0000.mali/dvfs_max_lock power/cpufreq_max_limit; chmod 664 devices/14ac0000.mali/dvfs_max_lock power/cpufreq_max_limit'"
+```
+
+To keep them for good, build the zip without `--no-ssrm`, see [BUILDING.md](BUILDING.md). Version 1 never touched SSRM.
+
 ## Version 1: fixed stages
 
 | CPU trip °C | Big cap MHz | Small cap MHz |

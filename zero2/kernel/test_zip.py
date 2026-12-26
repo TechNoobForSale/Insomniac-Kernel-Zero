@@ -39,6 +39,9 @@ def files(d):                                                       # what is in
         i = i + h[6] + 3 & ~3
 z = zipfile.ZipFile(zipname); image, tree = z.read('Image'), z.read('dt'); rc = z.read('init.inferno.rc').decode()
 MHZ = re.search(r'max_freq (\d+)000\n', rc).group(1)
+last = rc.split('\non property:init.svc.inferno_ram=stopped\n')[1]             # all of it 30 seconds after the boot, and nothing init doesn't know
+assert all(re.fullmatch(r'    (#.*|write /sys/\S+ \S+|chown root root /sys/\S+|chmod 0644 /sys/\S+)|', l) for l in last.split('\n')), last
+print('start script: %s MHz, limits of Samsung\'s heat service %s' % (MHZ, 'off' if 'dvfs_max_lock 0\n' in last and 'cpufreq_max_limit -1\n' in last else 'untouched'))
 
 def check(dev, before, name, changed):
     d = unpack(dev, name); a, b = files(before), files(d)
