@@ -10,7 +10,7 @@
 |---|---|
 | Boot, start script | Works. RAM at 1552 MHz first, 1812 MHz after 30 seconds |
 | Speeds and voltages read back | As planned: 1812 MHz at 900 mV, and all eleven GPU voltages |
-| 3DMark Slingshot, GPU 852 MHz at 887.5 mV, RAM 1812 MHz | **Passed once** |
+| 3DMark Slingshot, GPU 852 MHz, RAM 1812 MHz | **Passed several times** |
 | 3DMark Slingshot, GPU 872, 904 or 940 MHz | **Failed at every voltage tried**, see [all runs](zero2/docs/gpu-and-heat.md#results-on-the-phone) |
 | RAM at 1808 MHz (lab, 900 mV, tuned delays) | 328 GB without wrong data |
 | RAM at 1792 MHz, version before this one | Passed 3DMark Slingshot Extreme, no crash in daily use |

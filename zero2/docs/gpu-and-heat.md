@@ -38,6 +38,7 @@ a slow setting (below) **[?]**. Only other phones, or a test of that setting, ca
 | 20:15 | 872 MHz, 925 mV (beta 5), RAM at 1812 MHz, 3DMark Slingshot | Froze, but **much further on than at 900 mV** |
 | 20:21 | 872 MHz, 950 mV (beta 5), RAM at 1812 MHz, 3DMark Slingshot | **The phone switched off completely** and came back in offline charging. Not the usual freeze and watchdog restart. Cause open: the battery showed 60 % afterwards, but it is worn (81 % health, 3.34 V seen under load), so its voltage may have dropped too far. The RAM crashes of this phone looked like this as well. Not tested any further, by the owner's decision. 940 MHz at 975 mV needs about 14 % more GPU power by the estimate and only froze, so a fixed current limit is less likely |
 | 20:29 | 852 MHz, 875 mV, RAM at 1812 MHz | Runs fine (owner, load not stated) |
+| by 20:33 | 852 MHz, RAM at 1812 MHz, 3DMark | **Passed several times by now** (owner) |
 
 - 940 MHz is real, by the arithmetic. 1052 MHz has never drawn a full test yet.
 - **Sorted by speed × voltage, which is roughly the GPU's current, the results split cleanly** (852 MHz at 925 mV = 1):
