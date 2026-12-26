@@ -1,48 +1,79 @@
 # Insomniac Kernel Zero
 
-An experimental kernel modification for the Samsung Galaxy S6 edge+ **SM-G928F** (ZEN LTE EUR, Exynos 7420), intended for Samsung Experience on Android 7.0 Nougat, as tested with SmokkieROM V4. It was created for my own device from my TWRP Boot backup as means to fix the flaws with the original SmokkieROM V4 Kernel. Other revisions, firmware builds and Nougat ROMs have not been tested. The ROM can identify the phone as SM-G955F because of its S8 software port.
+A modified kernel for the Samsung Galaxy S6 edge+ **SM-G928F** (ZEN LTE EUR, Exynos 7420) on Samsung-based **Android 7 Nougat** ROMs. I made it for my own phone, to fix the flaws of the SmokkieROM V4 kernel and to see how far this chip goes.
 
-## Status and source availability
+**Version 2** runs the RAM at a real **1812 MHz** instead of 1552, throttles gradually instead of all at once, and comes as an AnyKernel zip that keeps your ROM's own ramdisk and Magisk, so SmokkieROM is no longer required.
 
-The exact source tree used to build SmokkieKERNEL v2 is currently unavailable. This repository contains the assembly, binary patch scripts, tests and manifests for the changes made by Insomniac Kernel Zero. **It does not contain the complete corresponding kernel source.** The patcher requires the precise original Smokkie Boot image identified in [BUILDING.md](BUILDING.md). The closest Samsung-derived reference source has not been proven to match the original binary. I welcome verifiable information about the exact source, as I've tried to put the pieces together already to the best of my ability.
+**Download:** [latest release](https://github.com/TechNoobForSale/Insomniac-Kernel-Zero/releases/latest). Read [INSTALL.md](INSTALL.md) first and back up Boot.
 
-Credits alone do not necessarily satisfy licensing requirements. The Linux kernel is GPL-2.0-only with its documented syscall exception. GPL obligations and rights for each component, including the Magisk-modified ramdisk and bundled proprietary material, must be assessed separately. Providing patch scripts does not automatically provide the complete corresponding source. XDA publication has its own source requirements. No claim is made that this repository currently meets them.
+> **Tested on one phone.** An overclock that is stable on mine can crash yours or corrupt data. Do the [test](INSTALL.md#test-your-phone) before you trust it.
 
-See [PROVENANCE.md](PROVENANCE.md) for pinned upstream source references and the remaining public binary release requirements. Both variants have been reproduced from the original backup and passed the published host tests; see [VALIDATION.md](VALIDATION.md).
+## What it does
 
-## Features
+| | Samsung / SmokkieKERNEL | Zero 2 |
+|---|---|---|
+| RAM | 1552 MHz, held at 1464 MHz as soon as the GPU runs at 700 MHz or more | **1812 MHz (+16.8 %)**, also in games |
+| GPU | 772 MHz, plus an 800 MHz entry that never worked | 852 MHz, plus **872, 904 and 940 MHz to try your luck** |
+| Big cores | 2100 MHz | 2100 MHz, up to 2496 MHz after an explicit unlock |
+| Small cores | 1500 MHz | 1500 MHz, up to 2000 MHz after an explicit unlock |
+| CPU heat limit | See [THERMALS.md](THERMALS.md) | 98 °C, one speed step at a time |
+| Voltages | Fixed | CPU, GPU and RAM controller adjustable per speed |
 
-- BIG CPU entries through 2496 MHz and LITTLE entries through 2000 MHz, with initial limits of 2100 and 1500 MHz respectively. Higher limits require an explicit runtime gate (user decision through Kernel Manager/Terminal).
-- Per-frequency CPU BIG, CPU LITTLE, GPU and MIF voltage control using hKtweaks-compatible sysfs nodes. Requests accept offsets from -150 to +100 mV in 6.25 mV steps, subject to the individual regulator bounds. Defaults are zero offset.
-- An 852 MHz Mali GPU entry replaces the nonfunctional 800 MHz entry. Two images were created with default maximums of 772 and 852 MHz. Initial GPU and wake frequencies remain lower, and actual frequency depends on governor, load, calibration and other limits.
-- GPU maximum frequency readback and control for hKtweaks 2.1.0. Its original voltage-slider range is narrower than the kernel range. An optional application source patch is included, without a built APK.
-- CPU thermal trips at 95, 96, 97, 98 and 99°C. The first caps BIG at 1704 MHz and LITTLE at 1500 MHz. Original upper trigger enable states and IPA settings are retained. The first GPU thermal stage is at 95°C. See [THERMALS.md](THERMALS.md).
+- **No boot depends on an overclock.** The RAM starts at 1552 MHz and goes to 1812 MHz 30 seconds after Android has booted. The GPU is limited to 772 MHz until you allow more in an app such as hKtweaks.
+- **The speeds are real.** The RAM clock was checked with the PLL registers, a delay line in the chip and copy speed. In the lab, 1808 MHz copied 12 % more per second than 1552 MHz (11.3 against 10.1 GB/s). 940 MHz on the GPU was checked with arithmetic that runs only inside the GPU.
+- The RAM drops to 1552 MHz only at the RAM's own heat level 6. Samsung already cuts it to 1464 MHz at level 4. The faster refresh for warm RAM stays as Samsung made it.
+- `/sys/kernel/gpu/gpu_busy` and `gpu_clock` exist now, so DevInfo Overlay shows the GPU's load and speed. Scene reads the same files.
+- Voltages can be set from 150 mV below to 100 mV above the default, in steps of 6.25 mV, within the limits of each supply. By default nothing is undervolted.
 
-These are experimental modifications to a 2017 kernel binary, not your typical kernel source build. High overclocks and voltage changes can cause instability, data loss or hardware damage. Higher thermal trips reduce the time available for cooling. It is recommended you avoid overclock profiles from applying on boot, and that you maintain a verified Boot backup and separate data backup.
+## How stable is it?
 
-## Boot images and installation
+On my phone, 852 MHz on the GPU (at 887.5 mV) together with 1812 MHz RAM passed 3DMark Slingshot. The step before it, 1792 MHz, had passed Slingshot Extreme and daily use. 1812 MHz is new, so it hasn't had weeks of use yet.
 
-**GPU772 download:** available in the [v1.0.0 release](https://github.com/TechNoobForSale/Insomniac-Kernel-Zero/releases/tag/galaxys6edge%2B). The GPU852 image is not published as I deem it unnecessary (852MHz is available to select manually anyway). The complete corresponding SmokkieKERNEL source remains unavailable; see [PROVENANCE.md](PROVENANCE.md).
+**And my chip is a bad one.** Samsung grades every chip at the factory from 0 (worst) to 15 (best):
 
-The images are raw 28 MiB Android Boot partition images for TWRP **Install Image**, not flashable ZIPs. The original Boot backup contained Magisk 13.3 and the images retain its ramdisk. Preserving those bytes does not guarantee Magisk compatibility on another ROM or device. A copy of the exact source image was not derived from a clean Samsung firmware package.
+| | My phone | Typical |
+|---|---:|---:|
+| Big cores | 6 | 10 to 11 |
+| Small cores | 8 | 10 to 11 |
+| GPU | 7 | 10 to 11 |
+| RAM controller | 8 | 10 to 11 |
 
-**Installation prerequisite:** SmokkieROM V4 must already be installed and booting on the SM-G928F, with a verified TWRP Boot backup available. Other ROMs may work but are untested and may fail to boot.
+The typical values are from [AnandTech's Exynos 7420 deep dive](https://www.anandtech.com/show/9330), which had not seen a report of any chip below 6. So if 1812 MHz holds on this one, there is a fair chance that it holds on yours. That is a hope, not a promise: the RAM chips themselves differ too, and the grade says nothing about them.
 
-See [INSTALL.md](INSTALL.md) for image selection, checksums, installation, backup and recovery. Confirm the image checksum before and after transfer. Start with the 772 MHz default. Never flash on an S8 or a different device simply because its model property matches the ported ROM.
+### 872, 904 and 940 MHz
 
-## Observed testing
+**None of these three passes 3DMark on my phone.** I tried 872 MHz at 900, 925 and 950 mV, 904 at 925 mV, and 940 at 925, 950 and 975 mV. Most runs froze and restarted the phone, and the last one switched it off.
 
-On the original user's G928F, the device booted with the renamed kernel. hKtweaks exposed CPU, GPU and MIF voltage controls. The 544 MHz test point GPU maximum was observed working. At 544 MHz, lowering the GPU table entry from 750000 to 725000 µV coincided with the closed-loop input dropping by 25000 µV and repeated regulator reports dropping from 737500 to 712500 µV. The GPU driver reported 852 MHz under load with a 925000 µV input and dynamic voltage readings. These are software-reported measurements, and clocks have not been verified independently at the PLL or exhaustively tested for stability.
+**I don't know why.** It looks like a physical wall: 852 MHz runs at 875 mV, 872 MHz fails even at 950, and the higher steps hold longer when the phone is cool. But it is uncertain whether my phone is the problem, with its weak chip and aged battery, or whether there is a wall that I haven't noticed and that stops every S6 edge+. Only other phones can answer that. The three steps are in the kernel for that reason, and their voltages start from your own chip's 852 MHz voltage, so a better chip gets less. If one of them passes for you, please open an issue with your ASV group, the voltage and the benchmark. All results are in [zero2/docs/gpu-and-heat.md](zero2/docs/gpu-and-heat.md).
 
-The 95–99°C CPU trip temperatures were read back on the phone. A run capped at 2000/1296 MHz reported no CPU cooling state through a sampled 92°C and scored 644 in Insomniac Benchmark. Cooling behavior at and above 95°C remains unverified. CPU and MIF voltage controls have appeared in the app, but their electrical behavior remains to be independently tested.
+## Good to know
 
-## Credits and provenance
+- **Samsung's check for kernel modules is off**, so root can load modules that Samsung didn't sign. If you don't want that, build it without `patch_lkmauth.py`, see [BUILDING.md](BUILDING.md).
+- The fast RAM step is only switched on for Samsung RAM with 6 or 8 Gb dies. Other RAM stays at 1552 MHz. Some chips are fused by Samsung for 1464 MHz or less. Those get 1264 MHz at most here and are better off with version 1.
+- **Don't restore voltage profiles from another kernel.** The lists of speeds have changed, so values can land on the wrong speed. Don't let an app apply overclocks at boot either.
+- ROMs other than SmokkieROM V4 are allowed by the installer but untested on a real phone. It has been tested against simulated ones.
+- Long sleep and screen-off music have not been measured with the faster RAM.
+- High overclocks, voltages and temperatures can cause instability, data loss or damage. No warranty.
 
-- **Samsung** and the upstream Linux and Android kernel contributors for the Exynos 7420 kernel foundation.
+## Source code
+
+The exact source tree of SmokkieKERNEL v2 is not available. Zero is a set of patches to that kernel's binary, and this repository contains all of them: version 2 in [zero2/](zero2/), version 1 in the main folder. **It does not contain the complete corresponding kernel source.** I welcome verifiable information about it. The kernel is GPL-2.0, and providing patches doesn't replace its source requirements. [PROVENANCE.md](PROVENANCE.md) has the details and [BUILDING.md](BUILDING.md) shows how to rebuild the zip byte for byte.
+
+| | |
+|---|---|
+| [INSTALL.md](INSTALL.md) | Installation, the test, way back |
+| [THERMALS.md](THERMALS.md) | Heat limits of both versions |
+| [VALIDATION.md](VALIDATION.md) | What was checked, and what wasn't |
+| [zero2/](zero2/) | Source of version 2: RAM, GPU, throttling, test tools |
+| [zero2/docs/gpu-and-heat.md](zero2/docs/gpu-and-heat.md) | Every GPU test, the voltages, the throttling |
+
+## Credits
+
+- **Samsung** and the Linux and Android kernel contributors for the Exynos 7420 kernel.
 - **Smokkiekinz** for SmokkieROM and SmokkieKERNEL. The [original XDA thread](https://xdaforums.com/t/rom-kernel-smokkieromv4-s8-stuffs-for-s6-edge-g928f-10-04-17.3509275/) states that the kernel was compiled from Samsung G928F sources.
 - **Tkkg1994, nonags and CrsMthw**, whom Smokkiekinz thanked in that thread for help with the kernel.
-- **corsicanu and hKtweaks contributors** for [hKtweaks](https://github.com/corsicanu/hKtweaks), used to expose and test compatible controls.
-- **topjohnwu and Magisk contributors** for Magisk. The original image contained Magisk 12.
+- **osm0sis** for [AnyKernel3](https://github.com/osm0sis/AnyKernel3), **topjohnwu** and the Magisk contributors for Magisk and magiskboot.
+- **corsicanu and the hKtweaks contributors** for [hKtweaks](https://github.com/corsicanu/hKtweaks).
 - **Nightshot (TechNoobForSale)** for initiating, directing and testing Insomniac Kernel Zero.
 
-This is an independent project developed with the assistance of ChatGPT (OpenAI). 
+This is an independent project, developed with the assistance of ChatGPT (OpenAI) for version 1 and Claude (Anthropic) for version 2.

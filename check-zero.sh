@@ -1,12 +1,16 @@
 #!/system/bin/sh
 # Read-only. Run from a root Android shell after the first boot, before opening hKtweaks.
+# check-zero.sh 2 for Zero 2, check-zero.sh 772 or 852 for the images of version 1.
 P=/sys/devices/system/cpu/cpufreq/mp-cpufreq
 G=/sys/devices/14ac0000.mali
 M=/sys/class/devfreq/17000010.devfreq_mif
 N=/sys/class/devfreq/exynos7-devfreq-mif
 errors=0
-expected=${1:-772}
-case "$expected" in 772|852) ;; *) echo "Use check-zero.sh 772 or check-zero.sh 852"; exit 2;; esac
+case "${1:-2}" in
+    2) zero=2; expected=772; name="3.10.61-Insomniac Kernel Zero 2"; trips="98 101 102 103 104" ;;
+    772|852) zero=1; expected=$1; name="3.10.61-Insomniac Kernel Zero"; trips="95 96 97 98 99" ;;
+    *) echo "Use check-zero.sh 2, check-zero.sh 772 or check-zero.sh 852"; exit 2 ;;
+esac
 
 warn() {
     echo "CHECK FAILED: $*"
@@ -34,13 +38,15 @@ verify_table() {
 }
 [ "$(id -u)" = 0 ] || { echo "Run with su from your Android shell"; exit 1; }
 uname -a
-[ "$(uname -r)" = "3.10.61-Insomniac Kernel Zero" ] || warn "unexpected kernel name"
+[ "$(uname -r)" = "$name" ] || warn "unexpected kernel name"
 T=/sys/class/thermal/thermal_zone0
 [ "$(cat "$T/type")" = exynos-therm ] || warn "unexpected thermal zone"
-for i in 0 1 2 3 4; do
+i=0
+for want in $trips; do
     trip=$(cat "$T/trip_point_${i}_temp")
     echo "CPU thermal trip $i = $trip"
-    [ "$trip" = "$((95000+1000*i))" ] || warn "unexpected trip $i"
+    [ "$trip" = "${want}000" ] || warn "unexpected trip $i"
+    i=$((i+1))
 done
 for f in tdp control_temp enabled; do read_node "/sys/kernel/debug/ipa/$f"; done
 getprop ro.bootloader
@@ -49,7 +55,7 @@ getprop sys.boot_completed
 cat /proc/device-tree/model; echo
 [ "$(getprop sys.boot_completed)" = 1 ] || warn "Android has not finished starting"
 [ "$(getprop ro.hardware)" = samsungexynos7420 ] || warn "unexpected SoC"
-if [ -x /sbin/magisk ]; then /sbin/magisk -v; else warn "Magisk binary missing"; fi
+if [ -x /sbin/magisk ]; then /sbin/magisk -v; elif [ "$zero" = 1 ]; then warn "Magisk binary missing"; fi
 for c in 0 1; do
     if [ "$c" = 0 ]; then
         cpu=0; stock=1500000; top=2000000; n=17
@@ -87,13 +93,28 @@ while read -r f v rest; do
     gpulist="$gpulist $f"
     [ "$v" -ge 500000 ] && [ "$v" -le 1000000 ] || warn "GPU row $f outside regulator range"
 done < "$G/volt_table"
-case "$gpulist" in
-    " 852 772 700 600 544 420 350 266") ;;
-    " 772 700 600 544 420 350 266"|" 700 600 544 420 350 266") echo "852 MHz unavailable. Keep the hardware restriction." ;;
+case "$zero:$gpulist" in
+    "2: 940 904 872 852 772 700 600 544 420 350 266"|"1: 852 772 700 600 544 420 350 266") ;;
+    [12]": 772 700 600 544 420 350 266"|[12]": 700 600 544 420 350 266") echo "852 MHz and above unavailable. Keep the hardware restriction." ;;
     *) warn "unexpected GPU clock list $gpulist" ;;
 esac
 verify_table "$G/volt_table" "$gpurows"
 verify_table "$M/volt_table" 12
+if [ "$zero" = 2 ]; then
+    read -r f v rest < "$M/volt_table"
+    [ "$f" = 1812000 ] || warn "the first RAM speed is $f, not 1812000"
+    [ "$v" -le 1000000 ] 2>/dev/null || warn "RAM controller voltage $v"
+    f=$(cat "$N/cur_freq"); m=$(cat "$N/max_freq"); v=
+    for p in /sys/class/regulator/regulator.*; do
+        [ "$(cat "$p/name" 2>/dev/null)" = vdd_mif ] && v=$(cat "$p/microvolts")
+    done
+    echo "RAM now $f kHz at $v uV, allowed up to $m kHz. 1552000 is normal for the first 30 seconds."
+    case "$m" in
+        1812000|1552000) ;;
+        *) warn "unexpected RAM limit $m" ;;
+    esac
+    for name in gpu_busy gpu_clock; do read_node "/sys/kernel/gpu/$name"; done
+fi
 [ -r "$N/volt_table" ] && [ "$(cat "$N/volt_table")" = "$(cat "$M/volt_table")" ] || warn "MIF alias differs"
 for path in "$P/cluster0_volt_table" "$P/cluster1_volt_table" "$G/volt_table" "$M/volt_table"; do
     case "$path" in

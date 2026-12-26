@@ -1,0 +1,14 @@
+# Inferno: the RAM boots at 1552 MHz. @MHZ@ MHz comes on 30 seconds after Android has finished booting,
+# so that no start of the phone depends on the overclock.
+service inferno_ram /system/bin/sh -c "sleep 30"
+    user shell
+    group shell
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start inferno_ram
+
+on property:init.svc.inferno_ram=stopped
+    write /sys/class/devfreq/exynos7-devfreq-mif/max_freq @MHZ@000

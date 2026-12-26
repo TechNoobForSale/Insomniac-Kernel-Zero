@@ -1,8 +1,35 @@
-# Reproduction verification
+# What was checked
+
+## Version 2.0.0
+
+`Insomniac-Kernel-Zero-2-G928F.zip`, SHA-256 `678f53cf3ce48e5d026181bf8f550f9cd723fbf446f2985bfa709103bd09add6`, 26 December 2026.
+
+**On the phone** (one SM-G928F with SmokkieROM V4). The tests ran on beta 5, which differs from the release only in the kernel's name (16 bytes in two places). The release zip itself has not been flashed yet.
+
+| | Result |
+|---|---|
+| Boot, start script | Works. RAM at 1552 MHz first, 1812 MHz after 30 seconds |
+| Speeds and voltages read back | As planned: 1812 MHz at 900 mV, and all eleven GPU voltages |
+| 3DMark Slingshot, GPU 852 MHz at 887.5 mV, RAM 1812 MHz | **Passed once** |
+| 3DMark Slingshot, GPU 872, 904 or 940 MHz | **Failed at every voltage tried**, see [all runs](zero2/docs/gpu-and-heat.md#results-on-the-phone) |
+| RAM at 1808 MHz (lab, 900 mV, tuned delays) | 328 GB without wrong data |
+| RAM at 1792 MHz, version before this one | Passed 3DMark Slingshot Extreme, no crash in daily use |
+| Heat guard | Seen reacting in a 5 second load. A long load has not been measured |
+| DevInfo Overlay | Shows the GPU's load and speed |
+
+One run at 872 MHz and 950 mV switched the phone off instead of freezing it. The cause was not found. A worn battery is the likeliest one, but the RAM, which ran at 1812 MHz, can't be ruled out.
+
+**In an emulator, with the kernel's own code:** all changes between the 11 GPU speeds with clock and voltage, every voltage group of the chip, RAM switching with limits, heat and sleep, throttling with a simple heat model, a GPU clock that never locks. **The installer** was run on boot images in files: a rooted SmokkieROM, a simulated ROM without root, a second flash, an older start script, and phones it has to refuse.
+
+**Not checked:** other phones, other ROMs, long sleep, battery life, weeks of use at 1812 MHz.
+
+The zip can be rebuilt byte for byte from the v1.0.0 release, see [BUILDING.md](BUILDING.md).
+
+## Version 1.0.0
 
 Verification performed on 2026-12-18, using the published patch code at commit [`d4c4164`](https://github.com/TechNoobForSale/Insomniac-Kernel-Zero/commit/d4c41648348ffab87fc2775443c889c6847a88ed), the original private Boot backup and Linux x86-64, Python 3.12.16 and libLLVM-17.
 
-## Results
+### Results
 
 | Image | Size | SHA-256 | Result |
 |---|---:|---|---|
@@ -13,8 +40,8 @@ The input backup matched the expected SHA-256 in BUILDING.md. Both variants pass
 
 The tests verify image identity and patch boundaries, header and ramdisk preservation, clock table lookups and simulated PLL programming, voltage limits and mocked sysfs handlers, thermal table edits and mocked cooling/hotplug logic. They do not execute the real Android kernel or establish real-world electrical behavior, thermal safety or general device compatibility.
 
-## Hardware evidence
+### On the phone
 
-The original maintainer's device booted and the observed measurements are documented in the [README](README.md#observed-testing). No additional physical device was put through testing during this reproduction. CPU/MIF voltage electrical response, actual cooling at the revised trips, and long-duration stability remain unverified. Do not deliberately heat a phone to extreme temperatures to test protection.
+The original maintainer's device booted and the observed measurements were these: hKtweaks exposed the CPU, GPU and MIF voltages. At 544 MHz, lowering the GPU voltage from 750 to 725 mV lowered the regulator reports from 737.5 to 712.5 mV. The GPU driver reported 852 MHz under load with a 925 mV input. The 95 to 99 °C trips were read back, and a run capped at 2000/1296 MHz reached a sampled 92 °C without a CPU cooling state. No additional physical device was put through testing during this reproduction. CPU/MIF voltage electrical response, actual cooling at the revised trips, and long-duration stability remain unverified. Do not deliberately heat a phone to extreme temperatures to test protection.
 
 See [BUILDING.md](BUILDING.md) to reproduce locally with the exact input. The GPU772 image is available in the [v1.0.0 release](https://github.com/TechNoobForSale/Insomniac-Kernel-Zero/releases/tag/galaxys6edge%2B); GPU852 is not published. See [PROVENANCE.md](PROVENANCE.md).
