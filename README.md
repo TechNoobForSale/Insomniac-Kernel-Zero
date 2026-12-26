@@ -46,6 +46,8 @@ The typical values are from [AnandTech's Exynos 7420 deep dive](https://www.anan
 
 **I don't know why.** It looks like a physical wall: 852 MHz runs at 875 mV, 872 MHz fails even at 950, and the higher steps hold longer when the phone is cool. But it is uncertain whether my phone is the problem, with its weak chip and aged battery, or whether there is a wall that I haven't noticed and that stops every S6 edge+. Only other phones can answer that. The three steps are in the kernel for that reason, and their voltages start from your own chip's 852 MHz voltage, so a better chip gets less. If one of them passes for you, please open an issue with your ASV group, the voltage and the benchmark. All results are in [zero2/docs/gpu-and-heat.md](zero2/docs/gpu-and-heat.md).
 
+**One idea is untested:** the timing of the GPU's own small memories. Samsung's default is 1 from 0.7 V up, but my chip is fused to 3 at every voltage, probably the slower and safer setting. That could cost headroom. I'm skeptical that it helps, because overclocks on other phones went high without anyone touching such timings, and wrong values can give wrong pixels or freezes. So this kernel leaves it alone. The register is in [the notes](zero2/docs/gpu-and-heat.md) for anyone who wants to try.
+
 ## Good to know
 
 - **Samsung's check for kernel modules is off**, so root can load modules that Samsung didn't sign. If you don't want that, build it without `patch_lkmauth.py`, see [BUILDING.md](BUILDING.md).
