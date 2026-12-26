@@ -29,7 +29,7 @@ A modified kernel for the Samsung Galaxy S6 edge+ **SM-G928F** (ZEN LTE EUR, Exy
 
 ## How stable is it?
 
-On my phone, 852 MHz on the GPU (at 887.5 mV) together with 1812 MHz RAM passed 3DMark Slingshot several times. Samsung's heat service held the GPU at 544 MHz for part of at least some of those runs, which I only noticed afterwards. The step before it, 1792 MHz, had passed Slingshot Extreme and daily use. 1812 MHz is new, so it hasn't had weeks of use yet.
+On my phone, 852 MHz on the GPU (at 887.5 mV) together with 1812 MHz RAM passed 3DMark Slingshot several times. In the last run, with the limits of Samsung's heat service off, the GPU spent 282 seconds at 852 MHz and less than a second at 544. The step before it, 1792 MHz, had passed Slingshot Extreme and daily use. 1812 MHz is new, so it hasn't had weeks of use yet.
 
 **And my chip is a bad one.** Samsung grades every chip at the factory from 0 (worst) to 15 (best):
 

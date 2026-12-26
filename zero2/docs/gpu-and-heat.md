@@ -206,6 +206,9 @@ at 1500 MHz as well (`SIOP_ARM_MAX`). It is part of the ROM, so every kernel has
 therefore run at 544 MHz without saying so.** Check the slots, or `time_in_state` before and after. How much of the passes above ran capped isn't known.
 At 20:50 `time_in_state` stood at 114 s for 852 MHz and 72 s for 544 MHz, for all runs since its last reset together, some of them on the `Static` governor. The battery had only 30.1 °C then.
 
+**20:57, with the limit lifted by hand and the file locked:** 282 s at 852 MHz, 11 s at 772, 0.3 s at 544, 46 s at 266, all lock slots 0, battery 31.3 °C, and no freeze. So 852 MHz with 1812 MHz RAM
+holds without SSRM's help. The log had no line about the blocked file (`logcat`, 20:56), so the lock causes no log spam.
+
 **Kernel Zero 2.0.0 takes both limits away**, 30 seconds after the boot, in the start script of the RAM ([`kernel/mif/ssrm.rc`](../kernel/mif/ssrm.rc), `pack.sh --no-ssrm`). SSRM runs inside Android's
 `system_server`, so it can't be stopped by itself. It writes as the user `system`, and the ROM's start scripts open two files for that user: `dvfs_max_lock` (GPU) and `/sys/power/cpufreq_max_limit`
 (CPU) **[S]**. The script gives both back to root and then writes "no limit", 0 for the GPU and -1 for the CPU. The kernel's handlers accept both values: read in the source for the GPU, in the
