@@ -2,7 +2,7 @@
 
 ## Version 2.0.0
 
-`Insomniac-Kernel-Zero-2-G928F.zip`, SHA-256 `643c4e8069e7f150935bfb44421493cc15f2729c8a457c10065f89e841466909`, 26 December 2026.
+`Insomniac-Kernel-Zero-2B-G928F.zip`, SHA-256 `643c4e8069e7f150935bfb44421493cc15f2729c8a457c10065f89e841466909`, 26 December 2026.
 
 **On the phone** (one SM-G928F with SmokkieROM V4). The tests ran on beta 5, whose kernel differs from the release only in its name (16 bytes in two places). The release's start script also takes the limits away from Samsung's heat service, which beta 5 didn't. The release zip itself has not been flashed yet.
 

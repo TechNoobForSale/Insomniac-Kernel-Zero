@@ -6,7 +6,7 @@ For the **SM-G928F** only, on a **Samsung-based Android 7 ROM** that already boo
 
 1. **Back up Boot, EFS and Data in TWRP** and copy them to a PC. A kernel can be undone by restoring Boot, corrupted data can't.
 2. Turn off every tuning profile that an app applies at boot, above all voltages.
-3. Compare the checksum of the zip with `SHA256SUMS` from the release. On Windows PowerShell: `Get-FileHash .\Insomniac-Kernel-Zero-2-G928F.zip -Algorithm SHA256`.
+3. Compare the checksum of the zip with `SHA256SUMS` from the release. On Windows PowerShell: `Get-FileHash .\Insomniac-Kernel-Zero-2B-G928F.zip -Algorithm SHA256`.
 4. In TWRP choose **Install**, select the zip and flash it. Don't wipe anything. Reboot.
 
 The zip replaces the kernel and its device tree and leaves the ROM's ramdisk and Magisk alone, except for a small start script for the RAM and [Samsung's heat service](THERMALS.md#samsungs-heat-service-ssrm). ROMs without SmokkieROM's deep sleep fix get that too, and unrooted ROMs lose dm-verity, because they wouldn't boot otherwise. It doesn't root the phone.
