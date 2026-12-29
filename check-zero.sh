@@ -1,15 +1,15 @@
 #!/system/bin/sh
 # Read-only. Run from a root Android shell after the first boot, before opening hKtweaks.
-# check-zero.sh 2 for Zero 2, check-zero.sh 772 or 852 for the images of version 1.
+# check-zero.sh 3 or 2 for Zero 3 or 2, check-zero.sh 772 or 852 for the images of version 1.
 P=/sys/devices/system/cpu/cpufreq/mp-cpufreq
 G=/sys/devices/14ac0000.mali
 M=/sys/class/devfreq/17000010.devfreq_mif
 N=/sys/class/devfreq/exynos7-devfreq-mif
 errors=0
-case "${1:-2}" in
-    2) zero=2; expected=772; name="3.10.61-Insomniac Kernel Zero 2"; trips="98 101 102 103 104" ;;
+case "${1:-3}" in
+    2|3) zero=2; expected=772; name="3.10.61-Insomniac Kernel Zero ${1:-3}"; trips="98 101 102 103 104" ;;
     772|852) zero=1; expected=$1; name="3.10.61-Insomniac Kernel Zero"; trips="95 96 97 98 99" ;;
-    *) echo "Use check-zero.sh 2, check-zero.sh 772 or check-zero.sh 852"; exit 2 ;;
+    *) echo "Use check-zero.sh 3, 2, 772 or 852"; exit 2 ;;
 esac
 
 warn() {
@@ -121,6 +121,8 @@ if [ "$zero" = 2 ]; then
     done
     read_node /sys/power/cpufreq_max_limit
     for name in gpu_busy gpu_clock; do read_node "/sys/kernel/gpu/$name"; done
+    # only with the measuring module
+    if [ -r /proc/crossbar ]; then read_node /proc/crossbar; fi
 fi
 [ -r "$N/volt_table" ] && [ "$(cat "$N/volt_table")" = "$(cat "$M/volt_table")" ] || warn "MIF alias differs"
 for path in "$P/cluster0_volt_table" "$P/cluster1_volt_table" "$G/volt_table" "$M/volt_table"; do

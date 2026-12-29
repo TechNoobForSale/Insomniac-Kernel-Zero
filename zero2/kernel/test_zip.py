@@ -7,7 +7,7 @@ boot.img is a rooted G928F Nougat boot image. From it come the cases: as it is, 
 twice, over an older Inferno, a ROM without Magisk but with dm-verity and without the deep
 sleep fix, and things the installer has to refuse.
 """
-import atexit, concurrent.futures, hashlib, os, re, shutil, subprocess, sys, tempfile, zipfile
+import atexit, concurrent.futures, hashlib, os, re, shutil, subprocess, sys, tempfile, time, zipfile
 zipname, boot = map(os.path.abspath, sys.argv[1:3])
 T = tempfile.mkdtemp(prefix='zip-test-', dir='/dev/shm')
 atexit.register(shutil.rmtree, T, True)
@@ -38,6 +38,17 @@ def files(d):                                                       # what is in
         if h[1] & 0o170000 != 0o040000: r[name] = b[i:i + h[6]]
         i = i + h[6] + 3 & ~3
 z = zipfile.ZipFile(zipname); image, tree = z.read('Image'), z.read('dt'); rc = z.read('init.inferno.rc').decode()
+def off_switch():                                                   # the start script's own command, with 0.1 instead of 30 and 5 seconds
+    words = [a or b for a, b in re.findall(r'"([^"]*)"|(\S+)', next(l for l in rc.split('\n') if l.startswith('service inferno_ram ')))]       # as init splits a line
+    assert words[:4] == ['service', 'inferno_ram', '/system/bin/sh', '-c'] and len(words) == 5
+    if 'zero_stock' not in words[4]: assert words[4] == 'sleep 30'; return
+    with tempfile.TemporaryDirectory() as d:
+        cmd = words[4].replace('/data/local/tmp', d).replace('sleep 30', 'sleep 0.1').replace('sleep 5', 'sleep 0.1'); f = d + '/zero_stock'; assert cmd.count('0.1') == 2
+        for shell in (['sh'], ['bash', '--posix']):
+            assert subprocess.run([*shell, '-c', cmd], timeout=5).returncode in (0, 1)
+            open(f, 'w').close(); p = subprocess.Popen([*shell, '-c', cmd]); time.sleep(.8); assert p.poll() is None, 'it goes on although the file is there'
+            os.remove(f); p.wait(5)
+    print('start script: waits as long as /data/local/tmp/zero_stock exists, and goes on without it')
 MHZ = re.search(r'max_freq (\d+)000\n', rc).group(1)
 last = rc.split('\non property:init.svc.inferno_ram=stopped\n')[1]             # all of it 30 seconds after the boot, and nothing init doesn't know
 assert all(re.fullmatch(r'    (#.*|write /sys/\S+ \S+|chown root root /sys/\S+|chmod 0644 /sys/\S+)|', l) for l in last.split('\n')), last
@@ -94,5 +105,5 @@ def refused():
         assert r and open(dev, 'rb').read() == open(src, 'rb').read(), name
         print('refused, nothing written: ' + name)
 with concurrent.futures.ThreadPoolExecutor() as p:
-    for f in [p.submit(f) for f in (rooted, other_rom, refused)]: f.result()
+    for f in [p.submit(f) for f in (rooted, other_rom, refused, off_switch)]: f.result()
 print('ALL PASSED')

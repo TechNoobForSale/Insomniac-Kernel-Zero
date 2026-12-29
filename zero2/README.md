@@ -1,4 +1,4 @@
-# Source of Insomniac Kernel Zero 2
+# Source of Insomniac Kernel Zero 2 and 3
 
 Patches for the kernel and device tree of version 1 (GPU772). Every script compares each place with what must be there before it changes anything, so any other kernel is refused.
 
@@ -7,10 +7,13 @@ Patches for the kernel and device tree of version 1 (GPU772). Every script compa
 | `lab/patch_lkmauth.py` | One instruction: root can load kernel modules that Samsung didn't sign |
 | `kernel/mif/` | The RAM: 1812 MHz step, both 1464 MHz limits, start script, zip packer |
 | `kernel/mif/ssrm.rc` | The part of the start script that takes the GPU and CPU limits away from Samsung's heat service |
+| `kernel/mif/*crossbar*` | Version 3: the crossbar between CPU, GPU and RAM at 632 instead of 532 MHz |
 | `kernel/gpu/` | The GPU: 872, 904 and 940 MHz, voltages, `/sys/kernel/gpu` |
 | `kernel/heat/` | Gradual throttling |
 | `kernel/test_zip.py`, `kernel/*/emu_*.py` | Checks that run the kernel's own code in an emulator, and the installer on boot images in files |
 | `lab/gpu/` | `gpulab`: tries GPU speeds and voltages on the phone and proves the speed |
+| `lab/bus/` | Measures the crossbar on the phone, and what the CPU and GPU get out of it |
+| [docs/crossbar.md](docs/crossbar.md) | The crossbar: every test, how it works, traps |
 | [docs/gpu-and-heat.md](docs/gpu-and-heat.md) | Every GPU test on the phone, voltages, throttling, open questions |
 
 How to build and check it: [BUILDING.md](../BUILDING.md).

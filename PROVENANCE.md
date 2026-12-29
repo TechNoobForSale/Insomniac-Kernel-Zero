@@ -22,11 +22,11 @@ Smokkiekinz is credited for the original ROM and kernel; Tkkg1994, nonags and Cr
 
 ## Public binary release status
 
-**Version 2** is an AnyKernel zip with the patched kernel and device tree. It is built from the published version 1 files and the patches in [zero2/](zero2/), and contains no ramdisk, no Magisk app and nothing else from SmokkieROM. Its installer is [AnyKernel3](https://github.com/osm0sis/AnyKernel3) with magiskboot, busybox and magiskpolicy.
+**Versions 2 and 3** are an AnyKernel zip with the patched kernel and device tree. They are built from the published version 1 files and the patches in [zero2/](zero2/), and contain no ramdisk, no Magisk app and nothing else from SmokkieROM. Its installer is [AnyKernel3](https://github.com/osm0sis/AnyKernel3) with magiskboot, busybox and magiskpolicy.
 
 **Version 1** (GPU772) is a Boot image that is reproducible from the exact original backup, see [VALIDATION.md](VALIDATION.md). It contains the original boot header, ramdisk (including Magisk 13.3) and other original material. GPU852 has not been published. Distribution rights for the embedded components of that image remain unresolved.
 
-For both, the complete corresponding source of the SmokkieKERNEL v2 binary remains unavailable. Neither source reference listed above is represented as that source.
+For all of them, the complete corresponding source of the SmokkieKERNEL v2 binary remains unavailable. Neither source reference listed above is represented as that source.
 
 The kernel's GPLv2 license permits modification and redistribution subject to its terms, including the applicable source-distribution obligations in [section 3](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html). The original author's credits and the binary patch scripts alone do not establish compliance. No blanket license is asserted for every component of the original Boot backup.
 

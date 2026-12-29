@@ -1,5 +1,23 @@
 # What was checked
 
+## Version 3.0.0
+
+`Insomniac-Kernel-Zero-3-G928F.zip`, SHA-256 `09101aa41e5f61acf1a0adb78f85176a5d0ff8fa093ccadee37a3735abdefa38`, 29 December 2026. It is version 2.0.0 with the faster crossbar. The kernel is different, and the start script has an off switch. The device tree and the installer are the same.
+
+**On the phone** (one SM-G928F with SmokkieROM V4):
+
+| | Result |
+|---|---|
+| This zip | **Not reported yet when this was written.** All results below are from version 2.0.0 with a test module that does the same as this kernel |
+| 3DMark Slingshot with a module that does the same | **Passed** at 600 MHz (three runs) and 632 MHz (one run, 632 MHz for 97.8 % of the time that the RAM was at 1812 MHz) |
+| Crossbar at 668 MHz | **Crashed 3DMark six times out of six**, see [all runs](zero2/docs/crossbar.md#668-mhz-fast-but-not-stable) |
+| Speed of GPU and CPU to the RAM | Measured at 400, 468, 532 and 668 MHz, not at 632. It follows the crossbar, see [the table](zero2/docs/crossbar.md#it-is-the-limit) |
+| RAM controller's voltage | 900 mV read back at RAM 1812 and crossbar 632, the same as in version 2 |
+
+**In an emulator, with the kernel's own code:** all 972 clocks of the chip next to version 2, in thousands of random orders for RAM, INT, power domains and the blocks that share the crossbar's source. No clock besides the crossbar and the display's scalers differs, and the scalers are never slower. RAM, GPU and throttling were checked as for version 2, and so was the installer.
+
+**Not checked:** camera, video, sleep and the storage with the faster crossbar, other phones, other ROMs, battery life, weeks of use.
+
 ## Version 2.0.0
 
 `Insomniac-Kernel-Zero-2B-G928F.zip`, SHA-256 `643c4e8069e7f150935bfb44421493cc15f2729c8a457c10065f89e841466909`, 26 December 2026.
@@ -11,7 +29,7 @@
 | Boot, start script | Works. RAM at 1552 MHz first, 1812 MHz after 30 seconds |
 | Speeds and voltages read back | As planned: 1812 MHz at 900 mV, and all eleven GPU voltages |
 | 3DMark Slingshot, GPU 852 MHz, RAM 1812 MHz | **Passed several times.** Samsung's heat service held the GPU at 544 MHz for part of the earlier runs. The last one ran without that: 282 s at 852 MHz, 11 s at 772, 0.3 s at 544, battery 31 °C |
-| 3DMark Slingshot, GPU 872, 904 or 940 MHz | **Failed at every voltage tried**, see [all runs](zero2/docs/gpu-and-heat.md#results-on-the-phone) |
+| 3DMark Slingshot, GPU 872, 904 or 940 MHz | **Failed at every voltage tried** on 26 December, see [all runs](zero2/docs/gpu-and-heat.md#results-on-the-phone). On 29 December 872 MHz seemed to run at 925 and 937 mV |
 | 872 MHz, 925 mV, faster timing of the GPU's memories (module, not in the release) | 30 seconds clean, then 3DMark switched the phone off. Unknown whether the timing or the GPU is the limit |
 | RAM at 1808 MHz (lab, 900 mV, tuned delays) | 328 GB without wrong data |
 | RAM at 1792 MHz, version before this one | Passed 3DMark Slingshot Extreme, no crash in daily use |

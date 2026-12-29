@@ -90,6 +90,10 @@ a slow setting (below) **[?]**. Only other phones, or a test of that setting, ca
   12.9 % faster than 772 MHz. Then 3DMark Slingshot at 872 MHz, 925 mV, timing 1, on a Quick Charge 3.0 charger: **the phone switched off** within about a minute and came back in offline
   charging. With timing 3 the same step had frozen and restarted instead, so this was a different failure, as at 950 mV on 26 December. The cause wasn't looked into: the battery (3.36 V under
   load minutes before) or the current limit of the GPU's supply are possible **[?]**.
+  **29 December, about 20:40, 872 MHz once more** (owner, by eye): 900 mV crashes, 925 and 937 mV seem to run, but evenly spaced squares flicker now and then in the lower left of the screen.
+  **The same squares then showed up at 772 MHz too**, so they are not a sign of 872 MHz being too fast. They stayed with the GPU at 772,
+  the RAM at 1552 and the crossbar at 532 MHz, so no overclock causes them. They look the same in every run, same shapes and colours, and failing hardware
+  doesn't repeat itself like that. So it is 3DMark or the GPU driver, not the chip.
   **The owner ended the test here. It stays unknown whether the timing is to blame or this GPU simply peaks at 852 MHz.** Still open: 872 MHz at 900 mV with timing 1, which draws less.
 - The phone's GPU driver is **r15p0** (`drivers/gpu/arm/t7xx/r15p0` in Samsung's later sources), not t72x/r5p0. Samsung's power
   allocator (IPA) is active in it from 80 degrees, but it goes by the thermistor on the board, not by the chip, so it plays no part here.

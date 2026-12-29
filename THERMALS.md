@@ -1,8 +1,8 @@
 # Thermal configuration
 
-Both versions allow higher temperatures than Samsung's kernel. That means more heat for the phone and less time to react. Whether it is safe in the long run has not been established. Don't hold a phone at these temperatures on purpose.
+All versions allow higher temperatures than Samsung's kernel. That means more heat for the phone and less time to react. Whether it is safe in the long run has not been established. Don't hold a phone at these temperatures on purpose.
 
-## Version 2: gradual
+## Versions 2 and 3: gradual
 
 | | CPU | GPU |
 |---|---|---|
@@ -30,7 +30,7 @@ The GPU's own fixed stages stay behind it: 350 MHz at 98 °C and 266 MHz from 10
 
 Samsung's ROMs have a heat service of their own, SSRM. It goes by the temperature of the board near the chip, not of the chip itself. On my phone it held the GPU at 544 MHz and the big cores at 1500 MHz while the chip was at 62 °C and the battery at about 30 °C.
 
-**Version 2 takes both limits away from it**, 30 seconds after Android has booted. The limits above stay, and so does everything that SSRM does with charging and the screen. Know what that means:
+**Versions 2 and 3 take both limits away from it**, 30 seconds after Android has booted. The limits above stay, and so does everything that SSRM does with charging and the screen. Know what that means:
 
 - **Nothing looks at the outside of the phone any more.** In long games the phone and its battery get hotter than with Samsung's limits. How hot has not been measured. If it gets uncomfortable to hold, stop.
 - Samsung's power saving mode can probably no longer slow down the CPU, because it very likely uses the same file.
@@ -56,4 +56,4 @@ To keep them for good, build the zip without `--no-ssrm`, see [BUILDING.md](BUIL
 
 The big cores are switched off at 98 °C and come back below 93 °C. The higher original trigger entries at 100, 105 and 115 °C keep their original states. The GPU stages are at 95, 98, 100, 105 and 110 °C with caps of 544, 350, 266, 266 and 266 MHz.
 
-In both versions Samsung's power allocator (IPA) and its 3500 mW TDP are unchanged. CPU, GPU and battery temperatures are not interchangeable.
+In all versions Samsung's power allocator (IPA) and its 3500 mW TDP are unchanged. CPU, GPU and battery temperatures are not interchangeable.
