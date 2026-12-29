@@ -1,5 +1,7 @@
 # GPU test tool
 
+`timing/` is a module that changes the timing of the GPU's own memories.
+
 `gpulab.c` runs on a phone with a kernel that has GPU steps above 852 MHz (`kernel/gpu`). As root:
 
 - `gpulab`: kernel name, speeds, voltages and temperature now. Changes nothing.

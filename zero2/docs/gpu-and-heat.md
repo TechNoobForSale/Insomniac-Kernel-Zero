@@ -78,12 +78,19 @@ a slow setting (below) **[?]**. Only other phones, or a test of that setting, ca
   own 852 MHz voltage, so typical phones may well run them. Nobody has tested that yet.
 - **Price of 872 MHz** (estimate from speed x voltage squared, without leakage, against 852 MHz at 887.5 mV): 2.3 % more speed for
   about 11 % more GPU power at 925 mV and 17 % at 950 mV.
-- **Untested lever: the timing of the GPU's own memories** (`G3D_EMA_RF2_UHD_CON`, SYSREG + 0x1224, value `mcs << 4 | 1`). The
-  driver sets it with every voltage change (`exynos_set_ema`). Samsung's default is 1 from 700 mV up and 3 below, so 3 is probably
-  the slow setting **[?]**. The test phone's fuses say 3 for 0.7, 0.8 and 0.9 V (`g3d_mcs_0_9V = 3` in the boot log), so it is 3 at every voltage.
-  All other memory timing fuses of this chip (big and small cores, INT, CAM) are 0, which means "use the default", so the GPU's were
-  set on purpose at the factory. Whether other S6 phones have the same is unknown. **Not tested, by the owner's
-  decision:** other phones reach high overclocks without touching such timings, so it may well not help. If somebody tries it: 2 first, then 1.
+- **The timing of the GPU's own memories** (`G3D_EMA_RF2_UHD_CON`, SYSREG + 0x1224, value `mcs << 4 | 1`) may or may not be what stops the GPU at 852 MHz. The
+  driver sets it with every speed change (`exynos_set_ema`), from fuses for 0.9, 0.8, 0.7 and 0.59 V. A fuse of 0 means Samsung's
+  default: 1 from 700 mV up and 3 below, so 3 is probably the slow setting **[?]**. The test phone's fuses say 3 for 0.9, 0.8 and 0.7 V.
+  All other memory timing fuses of this chip (big and small cores, INT, CAM) are 0.
+  **It isn't special to this phone:** the [boot log of a Galaxy S6 SM-G920A](https://android.googlesource.com/platform/external/cpuinfo/+/935c29acef3c689e4ce720e12f1aa44ab96b9c5f/test/dmesg/galaxy-s6.log)
+  shows the same 3, 3, 3 and 0, with GPU group 8 (852 MHz at 912.5 mV). Two of two known chips, so probably all of them. An earlier
+  version of this text took it for a mark of the weak chip.
+  [`lab/gpu/timing`](../lab/gpu/timing/README.md) is a module that changes it until the next restart, by default only from 900 mV up.
+  **On the phone, 29 December:** the module loads, the register reads 3. 872 MHz at 925 mV was clean for 30 s in `gpulab` with timing 2 (942 pictures) and with 1 (948), both
+  12.9 % faster than 772 MHz. Then 3DMark Slingshot at 872 MHz, 925 mV, timing 1, on a Quick Charge 3.0 charger: **the phone switched off** within about a minute and came back in offline
+  charging. With timing 3 the same step had frozen and restarted instead, so this was a different failure, as at 950 mV on 26 December. The cause wasn't looked into: the battery (3.36 V under
+  load minutes before) or the current limit of the GPU's supply are possible **[?]**.
+  **The owner ended the test here. It stays unknown whether the timing is to blame or this GPU simply peaks at 852 MHz.** Still open: 872 MHz at 900 mV with timing 1, which draws less.
 - The phone's GPU driver is **r15p0** (`drivers/gpu/arm/t7xx/r15p0` in Samsung's later sources), not t72x/r5p0. Samsung's power
   allocator (IPA) is active in it from 80 degrees, but it goes by the thermistor on the board, not by the chip, so it plays no part here.
 - **What the log of the 904 MHz crash says** (`last_kmsg`, cut at 512 KB, so the 872 MHz crash isn't in it): last kernel line

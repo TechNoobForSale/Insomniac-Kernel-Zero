@@ -12,6 +12,7 @@
 | Speeds and voltages read back | As planned: 1812 MHz at 900 mV, and all eleven GPU voltages |
 | 3DMark Slingshot, GPU 852 MHz, RAM 1812 MHz | **Passed several times.** Samsung's heat service held the GPU at 544 MHz for part of the earlier runs. The last one ran without that: 282 s at 852 MHz, 11 s at 772, 0.3 s at 544, battery 31 °C |
 | 3DMark Slingshot, GPU 872, 904 or 940 MHz | **Failed at every voltage tried**, see [all runs](zero2/docs/gpu-and-heat.md#results-on-the-phone) |
+| 872 MHz, 925 mV, faster timing of the GPU's memories (module, not in the release) | 30 seconds clean, then 3DMark switched the phone off. Unknown whether the timing or the GPU is the limit |
 | RAM at 1808 MHz (lab, 900 mV, tuned delays) | 328 GB without wrong data |
 | RAM at 1792 MHz, version before this one | Passed 3DMark Slingshot Extreme, no crash in daily use |
 | Limits of Samsung's heat service off | GPU: done by hand, no limit came back in a whole benchmark, and nothing about it in Android's log. The start script and the CPU limit: not tried yet |
